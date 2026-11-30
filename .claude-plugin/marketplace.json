@@ -1,0 +1,16 @@
+{
+  "name": "timebase",
+  "owner": {
+    "name": "Flow Software"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for the Timebase platform"
+  },
+  "plugins": [
+    {
+      "name": "timebase-atlas",
+      "source": "./plugins/timebase-atlas",
+      "description": "Timebase Atlas over MCP: connect, build domains and libraries, map instances, query with Cypher (preview)"
+    }
+  ]
+}

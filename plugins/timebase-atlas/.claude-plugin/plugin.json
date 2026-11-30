@@ -1,0 +1,45 @@
+{
+  "name": "timebase-atlas",
+  "description": "Model, populate, query and explain Timebase Atlas domains and libraries from Claude Code over the Atlas MCP server (preview)",
+  "version": "0.1.0",
+  "author": {
+    "name": "Flow Software"
+  },
+  "repository": "https://github.com/flow-software/Timebase-Claude-Plugins",
+  "license": "MIT",
+  "keywords": [
+    "flow",
+    "timebase",
+    "atlas",
+    "ontology",
+    "knowledge-graph",
+    "mcp"
+  ],
+  "userConfig": {
+    "atlasUrl": {
+      "type": "string",
+      "title": "Atlas MCP address",
+      "description": "Your Atlas server's MCP address over HTTPS, ending in /mcp. Example: https://atlas.example.com:4552/mcp",
+      "required": true
+    }
+  },
+  "skills": "./skills/",
+  "commands": [],
+  "agents": [
+    "./agents/architect.md",
+    "./agents/builder.md",
+    "./agents/domain-analyst.md"
+  ],
+  "hooks": {},
+  "mcpServers": {
+    "atlas": {
+      "type": "http",
+      "url": "${user_config.atlasUrl}",
+      "oauth": {
+        "clientId": "Claude",
+        "callbackPort": 8765
+      }
+    }
+  },
+  "lspServers": {}
+}

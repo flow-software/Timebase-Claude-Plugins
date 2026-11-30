@@ -1,0 +1,41 @@
+{
+  "skill_name": "build-library",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have three sites that all use the same pump and valve types. I want a shared Atlas library called company-equipment that all the site domains can import, built on the ISA-95 equipment model.",
+      "expected_output": "Should confirm this belongs in a library, ask for the Atlas branch, inspect ListLibraries and the isa95-equipment contents, plan the library with its dependencies and present it for approval, then build with CreateLibrary and the DefineLibrary* tools in dependency order and verify.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "asks-branch",
+          "description": "Asks which Atlas branch to work on before any write"
+        },
+        {
+          "name": "checks-libraries",
+          "description": "Calls or proposes ListLibraries and inspects isa95-equipment (for example ListLibraryNodes) instead of assuming its contents, and says the user must import it in the Atlas interface if it is not on the branch"
+        },
+        {
+          "name": "declares-dependencies",
+          "description": "Plans CreateLibrary with dependencies naming every library whose types are referenced, such as isa95-equipment and atlas-common"
+        },
+        {
+          "name": "derives-from-standard",
+          "description": "Derives the pump and valve types from an appropriate isa95-equipment type using the prefixed form rather than redefining the hierarchy"
+        },
+        {
+          "name": "nothing-site-specific",
+          "description": "Keeps site-specific types and all instances out of the library"
+        },
+        {
+          "name": "approval-before-write",
+          "description": "Presents the plan and waits for approval before calling CreateLibrary or any DefineLibrary* tool"
+        },
+        {
+          "name": "dependency-order",
+          "description": "States or follows the order: library and imports, entity types parents first, properties, data types, relationships"
+        }
+      ]
+    }
+  ]
+}

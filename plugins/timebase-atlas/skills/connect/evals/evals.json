@@ -1,0 +1,41 @@
+{
+  "skill_name": "connect",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I just installed the timebase-atlas plugin. How do I hook Claude Code up to our Atlas server? We run 2.0.2, I'm a Pulse admin and I want to be able to create domains from here.",
+      "expected_output": "Should check whether Atlas tools are already present, choose the bundled connection because the site runs 2.0.2, give the one-time Pulse administrator step (a client named Claude set to User access only, with the right grants, scopes, redirect URIs and audience), tell the user to enter the Atlas address in the plugin configuration and authenticate via /mcp in a new session, and how to verify read versus administrator access. No client secret is involved.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "claude-client-settings",
+          "description": "States the Pulse client settings: client id exactly Claude, User access only on, grant types authorization_code and refresh_token, scopes including offline_access, redirect URIs http://localhost:8765/callback and http://127.0.0.1:8765/callback, and audience Atlas"
+        },
+        {
+          "name": "bundled-route",
+          "description": "Uses the plugin's bundled connection (enter the Atlas address ending in :4552/mcp in the plugin configuration) rather than a claude mcp add command, because the site runs 2.0.2 or later"
+        },
+        {
+          "name": "no-secret",
+          "description": "Does not ask for a client secret, and says none is needed for the bundled connection"
+        },
+        {
+          "name": "new-session-and-authenticate",
+          "description": "Tells the user to start a new Claude Code session and authenticate the server through /mcp, signing in to Pulse in the browser"
+        },
+        {
+          "name": "roles-explained",
+          "description": "Explains that write tools such as CreateDomain appear only for a signed-in user with the Pulse Administrator role, and that other users get the read tools only"
+        },
+        {
+          "name": "verify-step",
+          "description": "Proposes a concrete verification such as calling ListDomains and checking whether the write tools are available"
+        },
+        {
+          "name": "no-invented-values",
+          "description": "Uses placeholders or asks for the Atlas address; does not invent a host name"
+        }
+      ]
+    }
+  ]
+}

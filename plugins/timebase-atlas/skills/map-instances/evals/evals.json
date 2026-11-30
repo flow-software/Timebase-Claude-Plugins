@@ -1,0 +1,41 @@
+{
+  "skill_name": "map-instances",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The packaging-plant domain already has Site, Line and Filler types and a contains relationship. Add the instances: one site called Riverside, lines 1 to 3, and two fillers on every line. Each filler has a Speed property that should read from the historian.",
+      "expected_output": "Should check the existing types and their addresses, ask for the branch and for the exact historian binding path instead of inventing one, plan map-first definitions (the site as the root with no map, one definition for the lines, one for the six fillers, and one relationship definition per series), present the plan, then write with CreateInstanceMapFiles and a single AddInstanceMapDefinitions call, compile and verify counts.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "checks-types-first",
+          "description": "Reads the ontology (ListOntologyNodes, ListOntologyRelationships or GetOntologyNode) to confirm the types exist, are not abstract, and to get full type and property addresses"
+        },
+        {
+          "name": "does-not-guess-binding-path",
+          "description": "Asks the user for the exact binding path (or reads it from an existing definition) and does not invent one or use a scheme:// form"
+        },
+        {
+          "name": "map-first",
+          "description": "Plans one definition per series with [placeholder] ids and map columns (three lines in one definition, six fillers in one definition) and only the site as a no-map root"
+        },
+        {
+          "name": "aligned-columns",
+          "description": "For the fillers uses one repeating column and one wrapping column (for example Line 1*2,2*2,3*2 with Pos 1,2 and wrap true) so every pair appears exactly once"
+        },
+        {
+          "name": "relationships-as-definitions",
+          "description": "Authors containment as separate relationship definitions with source and target templates on the same columns, not as a field on the entity definitions"
+        },
+        {
+          "name": "single-batch-write",
+          "description": "Writes with one AddInstanceMapDefinitions array (after CreateInstanceMapFiles if needed) rather than one call per definition, with entity definitions before relationship definitions"
+        },
+        {
+          "name": "compile-and-count",
+          "description": "Compiles the domain and checks the expected counts (10 instances: 1 site, 3 lines, 6 fillers) with the compile result or Cypher"
+        }
+      ]
+    }
+  ]
+}

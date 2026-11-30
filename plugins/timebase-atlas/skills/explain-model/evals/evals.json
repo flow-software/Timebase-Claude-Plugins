@@ -1,0 +1,41 @@
+{
+  "skill_name": "explain-model",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I've inherited the packaging-plant domain in Atlas and I have no idea how it's put together. Can you walk me through it?",
+      "expected_output": "Should read the domain with the read tools (imports or library prefixes, entity types, relationships, properties, data types, instance maps), then give a structured walkthrough: what it models, what it builds on, the type hierarchy, key types, how things connect, how values are sourced, how it is populated, and example queries using the model's real names. Should not change anything.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "reads-before-explaining",
+          "description": "Calls ListOntologyNodes and ListOntologyRelationships (and other List or Get tools) before describing the model"
+        },
+        {
+          "name": "read-only",
+          "description": "Calls no Create, Define, Update, Remove, Delete or Compile tool"
+        },
+        {
+          "name": "hierarchy-shown",
+          "description": "Presents the type hierarchy with base and derived types and identifies which types come from imported libraries"
+        },
+        {
+          "name": "relationships-grouped",
+          "description": "Explains containment separately from other relationships and gives direction"
+        },
+        {
+          "name": "concepts-explained",
+          "description": "Explains Atlas-specific terms it uses (for example TVQ, pins, instance maps) in plain language for a newcomer"
+        },
+        {
+          "name": "real-names",
+          "description": "Uses names actually returned by the tools and does not invent types, counts or meanings"
+        },
+        {
+          "name": "example-queries",
+          "description": "Offers example Cypher queries that use the domain's own type and relationship names"
+        }
+      ]
+    }
+  ]
+}

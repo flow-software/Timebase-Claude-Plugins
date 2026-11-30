@@ -1,0 +1,41 @@
+{
+  "skill_name": "build-domain",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to model our bottling plant in Atlas. Two lines, each with a filler, a capper and a labeller. Every machine has a speed and a running state coming from the historian, and we log alarms per machine. Can you set it up?",
+      "expected_output": "Should start the build-domain process rather than writing immediately: ask which Atlas branch to use, inspect existing domains and libraries, ask the remaining interview questions, and produce a domain summary and then a plan for approval. The plan must treat alarms as a data type property, range the historian values at TVQ with Value pinned, and use containment only for the plant, line and machine hierarchy.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "asks-branch",
+          "description": "Asks which Atlas branch to work on (or states the checked-out-branch consequence) before any write tool is called"
+        },
+        {
+          "name": "inspects-first",
+          "description": "Calls or proposes ListDomains and ListLibraries before designing, and does not assume atlas-common or isa95-equipment is present"
+        },
+        {
+          "name": "no-write-before-approval",
+          "description": "Does not call CreateDomain or any Define* tool before presenting a summary or plan and getting the user's approval"
+        },
+        {
+          "name": "alarms-as-data-type",
+          "description": "Models alarms as a data type with a time axis held in a property on the machine, not as an Alarm entity type with a relationship"
+        },
+        {
+          "name": "tvq-with-pin",
+          "description": "Ranges speed and running state at TVQ and states the Value pin (for example xsd:double for speed, xsd:boolean for running state) rather than using a scalar range"
+        },
+        {
+          "name": "containment-only-for-hierarchy",
+          "description": "Uses a containment relationship for plant, line and machine and does not derive non-containment relationships from contains"
+        },
+        {
+          "name": "compile-and-verify",
+          "description": "Includes CompileDomain after the edits and a Cypher verification step in the stated process"
+        }
+      ]
+    }
+  ]
+}

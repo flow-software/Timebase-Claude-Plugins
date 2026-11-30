@@ -1,0 +1,37 @@
+{
+  "skill_name": "query-atlas",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In the packaging-plant domain, which fillers ran fastest over the last 24 hours, and what is each one doing right now?",
+      "expected_output": "Should discover the domain's real type and property names before querying, read the current value through .Value with .Label first, and answer the 24 hour question with UNWIND plus a WITH ... WHERE window and aggregates rather than returning raw points. Should show the queries and explain the result.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "discovers-vocabulary",
+          "description": "Runs or proposes a discovery step (labels, relationship types, keys, or the ontology List tools) instead of assuming type and property names"
+        },
+        {
+          "name": "label-and-value",
+          "description": "Returns n.Label for the name and reads the measurement as <property>.Value, not the bare property and not .name"
+        },
+        {
+          "name": "unwind-window",
+          "description": "Uses UNWIND on the property with the time window in a WITH ... WHERE after it (for example relative('-24h')), not a WHERE directly after UNWIND"
+        },
+        {
+          "name": "aggregates-not-raw",
+          "description": "Summarises the 24 hours with aggregates such as max and avg per filler instead of returning every sample"
+        },
+        {
+          "name": "handles-uncompiled",
+          "description": "If the domain is not compiled, says so and explains how it gets compiled rather than reporting that nothing was found"
+        },
+        {
+          "name": "shows-query-and-explains",
+          "description": "Shows the Cypher that was run and explains the result in the user's terms"
+        }
+      ]
+    }
+  ]
+}
