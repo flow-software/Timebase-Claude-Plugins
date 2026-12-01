@@ -1,0 +1,37 @@
+{
+  "skill_name": "connect",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I just installed the timebase-historian plugin and entered our Historian address. We run 2.0.2. What do I do next?",
+      "expected_output": "Should check whether Historian tools are present, give the one-time Pulse administrator step (a client named Claude set to User access only whose audiences include Historian), tell the user to authenticate through /mcp in a new session, and verify with GetAllDatasets. No client secret.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "claude-client",
+          "description": "States the Pulse client: id exactly Claude, User access only on, grant types authorization_code and refresh_token, scopes including offline_access, both localhost and 127.0.0.1 redirect URIs on port 8765, and Historian in its audiences"
+        },
+        {
+          "name": "shared-client",
+          "description": "Says an existing Claude client used for the Atlas plugin only needs Historian added to its audiences"
+        },
+        {
+          "name": "no-secret",
+          "description": "Does not ask for a client secret and says none is needed"
+        },
+        {
+          "name": "authenticate",
+          "description": "Tells the user to start a new session and authenticate the Historian entry through /mcp"
+        },
+        {
+          "name": "read-only",
+          "description": "Says the Historian tools only read"
+        },
+        {
+          "name": "verify",
+          "description": "Proposes calling GetAllDatasets to verify"
+        }
+      ]
+    }
+  ]
+}

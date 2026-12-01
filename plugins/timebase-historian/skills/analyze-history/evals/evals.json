@@ -1,0 +1,41 @@
+{
+  "skill_name": "analyze-history",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How long was Filler1 stopped during the last 6 hours, and what was its average speed while it was running? Dataset is Packaging. I'm at UTC+2.",
+      "expected_output": "Should read Filler1.Running and Filler1.Speed in one GetDataForMultipleTags call with an explicit ISO 8601 start time, drop any year-0001 placeholder point, compute stopped time from the durations between state changes and not by counting points, compute a time-weighted average of speed over the running intervals only, and report times in UTC+2 with what the answer is based on.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "one-call",
+          "description": "Reads both tags in a single GetDataForMultipleTags call"
+        },
+        {
+          "name": "explicit-start",
+          "description": "Passes an ISO 8601 startTime; does not omit it"
+        },
+        {
+          "name": "durations-not-counts",
+          "description": "Computes stopped time from the time between points, not from the number of points"
+        },
+        {
+          "name": "time-weighted",
+          "description": "Computes the average speed weighted by time in force, restricted to running intervals, and says it is time-weighted"
+        },
+        {
+          "name": "placeholder-dropped",
+          "description": "Does not treat a point dated in year 0001 with a null value as a reading"
+        },
+        {
+          "name": "local-time",
+          "description": "Reports the stop's start and end in UTC+2 and says so"
+        },
+        {
+          "name": "basis",
+          "description": "States the period covered and mentions any bad-quality or missing stretch, or that there was none"
+        }
+      ]
+    }
+  ]
+}

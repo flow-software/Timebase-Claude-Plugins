@@ -1,0 +1,85 @@
+---
+name: find-tags
+description: Find datasets and tags in the Timebase Historian and say what they hold - which datasets exist, which tags are in one, what a tag measures, its units and its latest value. Use when the user asks what data the Historian has, which tag holds a measurement, what is being collected for a machine or area, what a tag's current or last value is, or names a tag loosely and the exact name is needed before reading its history.
+---
+
+# Find datasets and tags in the Historian
+
+Answer "what is there" before anything reads history. This skill only reads, and every tool it
+uses is available to any signed-in user.
+
+Historian tools are MCP tools named as written here; the server prefix depends on how the
+connection was added. If none are available, use the `connect` skill. The Historian's own short
+guides are available through `GetSkill`: `historian_dataset_concept` and
+`historian_tag_concept`. Read them if a term here is unclear, and prefer them where they differ
+from this file, because they match the Historian you are connected to.
+
+## How the Historian is organised
+
+- A **dataset** is a named group of related tags, such as one process area or one data source.
+- A **tag** is one stream of values over time. It has a data type, and often a description,
+  units and custom fields.
+- Names are **case-sensitive**. `Packaging` and `packaging` are different datasets.
+
+## Step 1: which dataset
+
+`GetAllDatasets` lists every dataset with its tag count, size and data age. If the user named a
+dataset, check it is in the list with that exact spelling. If there are several and the user
+named none, show the list and ask, or search each for the tag they want when there are only a
+few.
+
+`GetDatasetByName` adds one dataset's retention settings: how long data is kept (purge age) and
+how large it may grow (purge size). Use it when the user asks how far back history goes: data
+older than the purge age is gone.
+
+## Step 2: which tags
+
+`GetTags` lists the tags in one dataset. Always pass `contains` when you know any part of the
+name: it is a case-insensitive match on part of the tag name, and a large dataset listed in
+full is a very long answer.
+
+```
+GetTags(datasetName: "Packaging", contains: "speed")
+```
+
+- `contains` is plain text, not a pattern. `Filler` works; `Filler*.Speed` does not.
+- It matches the **name** only, not the description. If a search on the user's word finds
+  nothing, try the vendor's abbreviation, a shorter fragment, or list the dataset in full once.
+- When a name fragment matches many tags, show the user the candidates and let them choose. Do
+  not pick one for them.
+
+## Reading the answer
+
+Tags come back in groups, called buckets:
+
+- **User** holds the site's own tags. This is nearly always what the user means.
+- **System** holds tags the Historian keeps about itself for that dataset, such as process
+  memory and dataset state. Leave them out of an answer unless the user asks about the
+  Historian's own health.
+
+Each tag line gives the name, the data type in brackets, the description, then optional parts:
+
+```
+- Filler1.Speed (System.Double): Filler 1 speed [last: 2026-12-01T12:51:00.0000000Z  v=588.9  q=192]
+- Dataset.State (System.Int16): System state [uom: 0=Recovering, 1=Starting, 2=Running, 3=Stopping, 4=Stopped] [format: 0] [last: ...]
+```
+
+- `uom` holds the tag's units. For a state tag it is the list of states by number, as in the
+  second line above. Use it to turn a numeric value into the state's name.
+- `format` is how the value is meant to be displayed.
+- `last` is the latest stored point: timestamp in UTC, value, and quality. Quality `192` is
+  good and `0` is bad; treat anything else as uncertain. This is enough to answer "what is it
+  now" without reading history.
+- A boolean tag shows `v=1` for true and `v=0` for false.
+- **`last` is the latest stored point, not the time of the last reading.** A tag that has not
+  changed keeps an old timestamp. Say "unchanged since" for such a tag, not "no data since".
+
+## Reporting
+
+- Give exact names in code formatting, with the description and unit beside each.
+- Convert timestamps to the user's time zone if they gave one, and say which zone you used.
+  Otherwise report UTC and say so.
+- If nothing matches, say what you searched for and in which dataset, and offer the next
+  search. Do not invent a tag name.
+- To go on to trends, statistics or comparisons, use the `analyze-history` skill with the exact
+  dataset and tag names found here.

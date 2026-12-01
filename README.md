@@ -6,8 +6,9 @@ Plugins that connect [Claude Code](https://claude.com/claude-code) to the
 | Plugin | What it does | Needs |
 |---|---|---|
 | [`timebase-atlas`](plugins/timebase-atlas/README.md) | Connects Claude Code to Timebase Atlas over MCP, with skills and agents to build a domain, build a shared library, populate instances, query with Cypher and explain a model | Atlas and Pulse 2.0.2 or later |
+| [`timebase-historian`](plugins/timebase-historian/README.md) | Connects Claude Code to the Timebase Historian over MCP, with skills to find tags and to read, summarise and compare process history. Read only | Historian and Pulse 2.0.2 or later |
 
-This is a preview. The plugin's own README lists what has and has not been tested.
+These are previews. Each plugin's own README lists what has and has not been tested.
 
 ## Install
 
@@ -16,15 +17,17 @@ In Claude Code:
 ```
 /plugin marketplace add flow-software/Timebase-Claude-Plugins
 /plugin install timebase-atlas@timebase
+/plugin install timebase-historian@timebase
 ```
 
-You are asked for your Atlas MCP address, `https://<atlas-host>:4552/mcp`. Then start a new
-session, run `/mcp`, select the Atlas entry and choose **Authenticate** to sign in to Pulse in
-your browser. No client secret is involved.
+Install either or both. Each asks for its server's MCP address: `https://<atlas-host>:4552/mcp`
+for Atlas, `https://<historian-host>:4512/mcp` for the Historian. Then start a new session, run
+`/mcp`, select the entry and choose **Authenticate** to sign in to Pulse in your browser. No
+client secret is involved.
 
 Before the first person at a site can sign in, a Pulse administrator registers one client named
-`Claude`, set to **User access only**. The values are in the
-[plugin README](plugins/timebase-atlas/README.md#prerequisites) and in
+`Claude`, set to **User access only**, with the products you use in its audiences (`Atlas`,
+`Historian`). The values are in each plugin's README and in
 [Atlas MCP Server](https://docs.timebase.com/gage-the-ai-harness/configuring/atlas-mcp-server/)
 in the Timebase documentation.
 
@@ -41,17 +44,23 @@ Claude Code's managed settings:
     }
   },
   "enabledPlugins": {
-    "timebase-atlas@timebase": true
+    "timebase-atlas@timebase": true,
+    "timebase-historian@timebase": true
   }
 }
 ```
 
-Each person still enters the Atlas address and signs in with their own Pulse account.
+Each person still enters the server addresses and signs in with their own Pulse account.
 
-## What the plugin can do to your model
+## What the plugins can do
 
-The plugin adds no access of its own. Everything goes through the Atlas MCP server, as the
-person who signed in:
+A plugin adds no access of its own. Everything goes through the product's MCP server, as the
+person who signed in.
+
+**Historian:** read only. Any Pulse user can find tags and read history; nothing can be
+changed.
+
+**Atlas:**
 
 - Any Pulse user can read and query the model.
 - Only a Pulse administrator can create, change, compile or delete.
