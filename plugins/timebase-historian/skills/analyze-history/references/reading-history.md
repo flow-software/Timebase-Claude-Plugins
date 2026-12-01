@@ -25,6 +25,10 @@ Data for 2 tag(s) in dataset 'Packaging' (2026-12-01T10:00:00.0000000Z .. 2026-1
 | A first point dated `0001-01-01...` with `v=null  q=0` | The tag had no value yet at the start of the range. Drop it |
 | `v=null  q=0` at a real time | A bad reading at that time. The value is unknown from then until the next point |
 | A single point when you gave no `startTime` | The most recent stored point, not the tag's history |
+| `v=null` with a quality other than `0`, such as `q=28`, often on every tag at once | Collection stopped at that time. The value is unknown from then until the next point |
+| A first point dated shortly before your `startTime` | The value in force when the range began. Treat it as starting at the start time |
+| A last line `... and 236 more point(s) (showing first 100)` | The list was cut off. Read on from the last timestamp shown |
+| The count in a heading, such as `336 point(s)` | All stored points in the range, including placeholders, nulls and the point before the start. Not the number of readings |
 
 ## A point is a change
 
@@ -66,12 +70,27 @@ divisor, and report the average as covering the remaining time.
 
 ## The value at the start of the period
 
-The value in force at the start is the last point at or before it.
+The value in force at the start is the last point at or before it, and the Historian returns it
+as the first point of the answer, with its own earlier timestamp.
 
-- If the answer has a point exactly at the start time, use it.
-- If the first real point is later, the stretch before it is unknown from this read. To find
-  the value, read again with an earlier start, far enough back to catch the previous change.
-  Do not assume it equals the first point you can see.
+- Use that point's value from the start time onward. Do not count the time before the start.
+- When reading in slices, each slice begins with the point the one before ended on. Keep one.
+- If the first point is the year-0001 placeholder, the tag had no value at the start. The
+  stretch up to the first real point is unknown.
+
+## Reading more than 100 points
+
+Each tag returns at most its first 100 points. A list that was cut ends with
+`... and N more point(s) (showing first 100)`.
+
+1. Note the timestamp of the last point shown for that tag.
+2. Call again with `startTime` equal to that timestamp, the same `endTime`, and only the tags
+   that were cut off.
+3. The new list begins with that same point. Drop the duplicate and append the rest.
+4. Stop when the list has no cut-off line.
+
+A tag at one point a minute fills 100 points in about 100 minutes, so eight hours is about
+five reads.
 
 ## Quality
 
@@ -79,7 +98,8 @@ The value in force at the start is the last point at or before it.
 |---|---|---|
 | `192` | Good | Use |
 | `0` | Bad | Leave out, and report the duration |
-| Other, such as `64` | Uncertain | Leave out by default and say so; include only if the user asks |
+| Other, such as `64`, with a value | Uncertain | Leave out by default and say so; include only if the user asks |
+| Any, with a null value | Not a reading | Leave out. The value is unknown until the next point |
 
 ## Times
 

@@ -26,7 +26,10 @@ Before reading data, be sure of three things. Ask only for what is missing.
 
 - **Which tags**, by exact name, and what each measures and in which unit.
 - **Which period**, as a start and an end. "Yesterday" and "the last shift" need the user's time
-  zone and, for a shift, its hours. Ask; do not assume UTC is their local time.
+  zone and, for a shift, its hours. Ask; do not assume UTC is their local time. For a period
+  that ends "now", get the current time from the session (the date you were given, or a clock
+  command if you can run one) and pass it as an explicit `endTime`, so every read uses the
+  same end.
 - **What kind of answer**: a number, a list of events, a comparison, or a description of the
   trend.
 
@@ -51,10 +54,21 @@ GetDataForMultipleTags(
 - Omitting `endTime` means "up to now".
 - Tags in different datasets need one call per dataset.
 
-**Size the read.** A long period over many tags is a large answer. Start with the period the
-question needs, not a wider one "to be safe". For a long period, read it in slices (a day at a
-time, say) and keep running totals, and tell the user you are doing so. If a first read is far
-larger than expected, stop and narrow it before going on.
+**Each tag returns at most its first 100 points.** When a tag has more, its list ends with a
+line such as `... and 236 more point(s) (showing first 100)`. You have not read the period
+until that line is gone:
+
+1. Take the timestamp of the last point you received for the tag that was cut off.
+2. Call again with `startTime` set to that timestamp and the same `endTime`.
+3. Repeat until no tag is cut off. Drop the point each new slice repeats from the one before.
+
+Tags change at different rates, so one may be cut off while another is complete. Re-read
+only the tags that were cut off. Never answer from a cut-off list as if it were the whole
+period, and tell the user when a long period took several reads.
+
+**Size the read.** Start with the period the question needs, not a wider one "to be safe". A
+question over weeks of fast-changing tags is many slices: say so before starting, and offer a
+narrower period or fewer tags.
 
 ## Step 3: check what came back
 
@@ -65,10 +79,17 @@ Do this every time, before any arithmetic:
    exists.
 2. **Drop the placeholder.** A first point dated in year `0001` with a null value means the tag
    had no value yet at the start of the range. It is not a reading.
-3. **Look at quality.** `192` is good, `0` is bad, anything else uncertain. A null value with
-   quality `0` is a bad reading. Leave bad readings out of statistics and report how long they
-   lasted.
-4. **Remember that a point is a change.** A tag can hold a point only where its value changed.
+3. **Clamp the point before the start.** The first real point can be dated just before your
+   start time: it is the value that was in force when the range began. Treat it as starting
+   at the start time.
+4. **Look at quality and nulls.** `192` is good, `0` is bad, anything else is not good. A null
+   value is never a reading: with quality `0` it is a bad reading, and with another quality it
+   usually marks collection stopping, often on every tag at the same instant. From a null
+   point until the next point the value is unknown. Leave that time out of statistics and
+   report how long it lasted.
+5. **Do not trust the point count in the heading.** It includes the placeholder, the point
+   before the start and any nulls.
+6. **Remember that a point is a change.** A tag can hold a point only where its value changed.
    Few points means the value was steady, not that data is missing, and the value at any moment
    is the last point at or before it.
 
@@ -86,9 +107,14 @@ The rule that decides most answers: **a value stays in force until the next poin
   their times and the duration of each state.
 - **Comparing two tags?** Line them up in time using the in-force rule. Their points will not
   share timestamps.
-- **The first value of the period** is the last point at or before the start. If the answer
-  contains a point exactly at the start, use it. If the first real point is after the start,
-  the earlier stretch is unknown: say so, and do not assume a value for it.
+- **The first value of the period** is the last point at or before the start, which the
+  Historian returns as the first point when there is one. If the first real point is after the
+  start, the tag had no value before it: that stretch is unknown, so say so and do not assume a
+  value for it.
+- **The last value of the period** holds from its point to the end of the period, unless a
+  null point ends it sooner.
+- **No unit recorded?** Report the number without one and say the tag has no unit. Do not
+  infer it from the name.
 
 For anything beyond a few dozen points, compute with code if you can run it in this session,
 and keep the code short enough to show. Do not estimate statistics by eye from a long list.

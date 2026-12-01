@@ -23,7 +23,8 @@ from this file, because they match the Historian you are connected to.
 
 ## Step 1: which dataset
 
-`GetAllDatasets` lists every dataset with its tag count, size and data age. If the user named a
+`GetAllDatasets` lists every dataset with its tag count, size and data age. The tag count
+is the site's own tags; it leaves out the system tags described below. If the user named a
 dataset, check it is in the list with that exact spelling. If there are several and the user
 named none, show the list and ask, or search each for the tag they want when there are only a
 few.
@@ -64,15 +65,23 @@ Each tag line gives the name, the data type in brackets, the description, then o
 - Dataset.State (System.Int16): System state [uom: 0=Recovering, 1=Starting, 2=Running, 3=Stopping, 4=Stopped] [format: 0] [last: ...]
 ```
 
-- `uom` holds the tag's units. For a state tag it is the list of states by number, as in the
-  second line above. Use it to turn a numeric value into the state's name.
+- `uom` holds the tag's units, written as a number and a name: `[uom: 1=MB]` means the unit is
+  MB. For a state tag it lists the states by number, as in the second line above, and the
+  value is usually already shown as the state's name.
 - `format` is how the value is meant to be displayed.
+- A tag may have no `uom` and no `format`. Then the unit is not recorded: report the number
+  without one and say so. Do not guess a unit from the tag's name.
 - `last` is the latest stored point: timestamp in UTC, value, and quality. Quality `192` is
-  good and `0` is bad; treat anything else as uncertain. This is enough to answer "what is it
-  now" without reading history.
+  good and `0` is bad; treat anything else as not good. When `last` is a good value, it
+  answers "what is it now" without reading history.
+- **When `last` shows `v=null`, there is no current value.** A null with a quality other than
+  192 usually marks collection stopping, and it is often written to every tag at the same
+  instant. Say there is no valid current value and since when, then read a short stretch of
+  history before that time with `GetDataForMultipleTags` to report the last good value.
 - A boolean tag shows `v=1` for true and `v=0` for false.
-- **`last` is the latest stored point, not the time of the last reading.** A tag that has not
-  changed keeps an old timestamp. Say "unchanged since" for such a tag, not "no data since".
+- **`last` is the latest stored point, not the time of the last reading.** A tag whose last
+  point is a good value and has not changed keeps an old timestamp. Say "unchanged since" for
+  such a tag, not "no data since". This does not apply when the last point is null.
 
 ## Reporting
 
