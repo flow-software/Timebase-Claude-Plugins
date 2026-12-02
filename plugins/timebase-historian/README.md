@@ -1,10 +1,12 @@
 # timebase-historian (preview)
 
 Skills that let Claude Code work with the Timebase Historian over the Historian MCP server:
-connect, find datasets and tags, and read, summarise and compare process history.
+connect, find datasets and tags, read, summarise and compare process history, and, for a Pulse
+administrator, create datasets and tags and write values.
 
 It bundles the Historian connection: you enter your Historian address, sign in to Pulse in the
-browser, and have the tools. No client secret is involved. Everything it does only reads.
+browser, and have the tools. No client secret is involved. What you can do depends on your own
+Pulse account: everyone can read, and only an administrator can change anything.
 
 ## Prerequisites
 
@@ -19,7 +21,8 @@ browser, and have the tools. No client secret is involved. Everything it does on
 
   If the site already has this client for the `timebase-atlas` plugin, add `Historian` to its
   Audiences. One client serves both plugins.
-- **A Pulse user account.** Any account can find tags and read history.
+- **A Pulse user account.** Any account can find tags and read history. Creating datasets and
+  tags and writing values needs an account that holds the Pulse Administrator role.
 - **Two addresses reachable from your machine:** the Historian
   (`https://<historian-host>:4512`) and Pulse's public address, which Claude Code is sent to for
   the sign-in.
@@ -54,13 +57,27 @@ After seven days without use you are asked to sign in again.
 | `/timebase-historian:connect` | Set up the Historian connection and troubleshoot sign-in and TLS |
 | `/timebase-historian:find-tags` | Find datasets and tags, see what a tag measures and its latest value |
 | `/timebase-historian:analyze-history` | Read history and work out trends, averages, running and stopped time, changes and comparisons |
+| `/timebase-historian:manage-tags` | Administrators: create a dataset, add tags with their type, description and units, edit a tag, change a dataset's retention |
+| `/timebase-historian:write-values` | Administrators: write values to existing tags, and check what was actually stored |
+| `/timebase-historian:tag-naming` | Read tag names written as instrument codes and equipment paths, and propose names for new tags, using the ISA-5.1, ISA-95 and ISA-88 conventions |
 
 Claude also loads a skill by itself when a request matches it.
 
 ## How it works with your Historian
 
-- **Read only.** The Historian's MCP server offers no tool that creates, changes or deletes
-  anything, so neither does this plugin.
+- **Read for everyone, write for administrators.** The Historian shows its six write tools
+  only to a user signed in with the Pulse Administrator role. Anyone else does not see them,
+  and a call by name is refused. The plugin adds no access of its own.
+- **Nothing is changed without a yes, twice.** The two write skills show exactly what will be
+  created or written and wait for your agreement. Then the Historian makes Claude Code ask you
+  again before each write call, even if you allowed the tool, and that cannot be switched
+  off. Afterwards the skill reads the result back and reports what is actually there.
+- **Your naming convention comes first.** New tags follow the pattern your existing tags use.
+  Where there is none, the skills propose one from the ISA conventions and agree it with you
+  before creating anything. Existing tags are never renamed.
+- **Nothing can be deleted or undone.** There is no tool to delete a dataset, a tag or a value.
+  Lowering a dataset's retention removes older history for good, and the skill says so before
+  doing it.
 - **Stored points, not calculations.** The Historian returns the points it stored and does no
   averaging or resampling. The `analyze-history` skill does the arithmetic, weighting each value
   by how long it was in force, and says what the answer is based on.
@@ -72,6 +89,16 @@ Claude also loads a skill by itself when a request matches it.
 
 ## Known limits of the preview
 
+- **A stored value cannot be corrected.** A write at a timestamp that already holds a value
+  does not replace it. A value of the wrong type is stored as empty. The `write-values` skill
+  checks for both and reads every write back.
+- **Late data takes a moment.** A value older than a tag's latest point is stored when it is
+  within the dataset's late-data age, about a minute after the write, and is marked as late.
+- **No unattended writes.** Because Claude Code must ask a person before every write, a
+  scheduled or scripted run cannot create or write anything.
+- **The naming tables are a summary.** `tag-naming` covers the ISA letters and levels in
+  common use and always puts your site's own convention first. It is not a copy of the
+  standards.
 - **Large reads.** A long period over many tags is a large answer, and the Historian has no
   server-side summary yet. The skill reads in slices and narrows the period, but a question
   spanning weeks of fast-changing tags will be slow.

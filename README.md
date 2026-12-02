@@ -6,7 +6,7 @@ Plugins that connect [Claude Code](https://claude.com/claude-code) to the
 | Plugin | What it does | Needs |
 |---|---|---|
 | [`timebase-atlas`](plugins/timebase-atlas/README.md) | Connects Claude Code to Timebase Atlas over MCP, with skills and agents to build a domain, build a shared library, populate instances, query with Cypher and explain a model | Atlas and Pulse 2.0.2 or later |
-| [`timebase-historian`](plugins/timebase-historian/README.md) | Connects Claude Code to the Timebase Historian over MCP, with skills to find tags and to read, summarise and compare process history. Read only | Historian and Pulse 2.0.2 or later |
+| [`timebase-historian`](plugins/timebase-historian/README.md) | Connects Claude Code to the Timebase Historian over MCP, with skills to find tags and analyse process history and, for a Pulse administrator, to create datasets and tags and write values | Historian and Pulse 2.0.2 or later |
 
 These are previews. Each plugin's own README lists what has and has not been tested.
 
@@ -57,8 +57,12 @@ Each person still enters the server addresses and signs in with their own Pulse 
 A plugin adds no access of its own. Everything goes through the product's MCP server, as the
 person who signed in.
 
-**Historian:** read only. Any Pulse user can find tags and read history; nothing can be
-changed.
+**Historian:**
+
+- Any Pulse user can find tags and read history.
+- Only a Pulse administrator can create datasets, add or edit tags, and write values, and
+  Claude Code asks before each one.
+- Nothing can be deleted through it.
 
 **Atlas:**
 

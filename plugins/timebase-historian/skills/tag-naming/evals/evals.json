@@ -1,0 +1,69 @@
+{
+  "skill_name": "tag-naming",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In the Utilities dataset I see tags like CW.P1.FIC-204.PV, CW.P1.FIC-204.SP, CW.P1.FIC-204.OUT, CW.P1.PDT-210.PV and CW.P1.LSLL-301. What are these?",
+      "expected_output": "Should decode each name with the ISA-5.1 letters and the suffix table: a flow indicating controller loop 204 with its measured value, setpoint and output, a pressure differential transmitter, and a level switch low-low. Should group the three FIC-204 tags as one loop, say that CW and P1 are the site's own path and ask or check descriptions for what they mean, check the reading against the tags' descriptions and units with GetTags, and say plainly that this is a reading of the names.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "decodes-letters",
+          "description": "Reads FIC as flow indicating controller, PDT as pressure differential transmitter and LSLL as level switch low-low"
+        },
+        {
+          "name": "decodes-suffixes",
+          "description": "Explains PV as the measurement, SP as the setpoint and OUT as the controller output"
+        },
+        {
+          "name": "groups-loop",
+          "description": "Says the three FIC-204 tags belong to one loop"
+        },
+        {
+          "name": "does-not-guess-path",
+          "description": "Does not assert what CW and P1 mean; offers a likely reading as a question or checks the descriptions"
+        },
+        {
+          "name": "checks-details",
+          "description": "Checks or proposes checking the tags' descriptions and units with GetTags, and says those outrank the names"
+        },
+        {
+          "name": "states-inference",
+          "description": "Says the meanings are a reading of the names under the ISA conventions"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are adding a new mixing area with two mixers. Each has a speed controller, a temperature transmitter and a high level switch. We have no tag naming standard yet. What should we call the tags?",
+      "expected_output": "Should look for an existing convention in the Historian first, find none or ask, then propose a pattern from the ISA-95 hierarchy and ISA-5.1 codes (or plain meanings) with example names built from the two mixers, ask which levels, codes or meanings, separator and padding the user wants, and get the pattern agreed before listing names. Should not create anything.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "looks-first",
+          "description": "Checks existing datasets and tags for a convention before proposing one"
+        },
+        {
+          "name": "pattern-before-names",
+          "description": "Proposes a naming pattern and asks for agreement before giving the final list of names"
+        },
+        {
+          "name": "valid-codes",
+          "description": "Any ISA-5.1 codes used are correct, for example SIC for a speed indicating controller, TT for a temperature transmitter and LSH for a level switch high"
+        },
+        {
+          "name": "offers-choice",
+          "description": "Offers the choice between instrument codes and plain meanings, and asks about hierarchy levels, separator or padding"
+        },
+        {
+          "name": "descriptions",
+          "description": "Says each tag should carry a plain-language description and units as well as its name"
+        },
+        {
+          "name": "creates-nothing",
+          "description": "Does not call a write tool"
+        }
+      ]
+    }
+  ]
+}

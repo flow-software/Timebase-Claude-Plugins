@@ -24,7 +24,10 @@ anything over time.
 
 Before reading data, be sure of three things. Ask only for what is missing.
 
-- **Which tags**, by exact name, and what each measures and in which unit.
+- **Which tags**, by exact name, and what each measures and in which unit. When names are
+  instrument codes or carry suffixes such as `PV`, `SP` and `OUT`, use the `tag-naming` skill
+  to tell what kind of signal each one is before comparing them: a measurement, a setpoint, a
+  controller output, or an on and off state.
 - **Which period**, as a start and an end. "Yesterday" and "the last shift" need the user's time
   zone and, for a shift, its hours. Ask; do not assume UTC is their local time. For a period
   that ends "now", get the current time from the session (the date you were given, or a clock
@@ -106,7 +109,10 @@ The rule that decides most answers: **a value stays in force until the next poin
 - **When did it change?** Each point is a change. For a state tag, list the transitions with
   their times and the duration of each state.
 - **Comparing two tags?** Line them up in time using the in-force rule. Their points will not
-  share timestamps.
+  share timestamps. Compare like with like: a `PV` against its own `SP` shows how well a loop
+  held its target, and tags with the same loop number (`FT-101`, `FIC-101`, `FV-101`) belong
+  together. A setpoint steps and an output is a percentage, so neither is averaged with a
+  measurement.
 - **The first value of the period** is the last point at or before the start, which the
   Historian returns as the first point when there is one. If the first real point is after the
   start, the tag had no value before it: that stretch is unknown, so say so and do not assume a
@@ -133,8 +139,10 @@ and keep the code short enough to show. Do not estimate statistics by eye from a
 
 ## What this cannot do
 
-- **Write.** Nothing here changes the Historian.
+- **Write.** This skill changes nothing. To enter values, use the `write-values` skill.
 - **Guarantee completeness.** You see what was stored. Whether the source sent every change is
   outside what these tools show.
+- **Trust a name over the data.** What a tag name reads as under the ISA conventions is a
+  reading of the name. The tag's description, units and values decide what it is.
 - **Explain causes.** The history shows what happened and when. Why it happened needs the
   user's knowledge of the plant; offer the correlations you can see and label them as such.
