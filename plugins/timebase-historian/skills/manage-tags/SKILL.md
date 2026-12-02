@@ -35,7 +35,10 @@ dataset or tag.
 1. `GetAllDatasets` to see what exists. If the user's dataset is there under a slightly
    different spelling, ask which they mean.
 2. For tags, `GetTags` on the dataset with `contains` set to part of each name, to see whether
-   the tag already exists and how the site names its tags. Follow the pattern you find.
+   the tag already exists and how the site names its tags. Follow the naming pattern you find.
+   A new dataset has no tags of its own yet: look at another dataset for the pattern.
+3. `GetTags` also lists a **System** group, tags the Historian keeps about itself. They are not
+   the site's tags and are not counted in `GetAllDatasets`. Do not copy their names or types.
 
 ## Step 3: settle the details with the user
 
@@ -62,7 +65,11 @@ Ask for the retention. Do not invent it: it decides how much history the site ke
 
 Choose the data type from what the value is, and ask when it is not obvious: a count is
 `System.Int32`, a measurement `System.Double`, on or off `System.Boolean`, a numbered state
-`System.Int32` with the states in the units.
+`System.Int32` with the states in the units. Existing tags may show other types, such as
+`System.Int16`, that came from a collector. New tags made here use the five above.
+
+Leave out format and fields unless the user asks for them. A dataset's late-data settings are
+shown by `GetDatasetByName` and cannot be set with these tools.
 
 ## Step 4: show the plan and wait for a yes
 

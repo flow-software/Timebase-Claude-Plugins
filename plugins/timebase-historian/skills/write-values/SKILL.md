@@ -29,7 +29,8 @@ Use `GetAllDatasets` for the exact dataset name and `GetTags` with `contains` fo
 names. Names are case-sensitive. For each tag, note:
 
 - its **data type**, because every value must match it;
-- its **latest point** (`last`), because new points must be newer than it.
+- its **latest point** (`last`), because new points must be newer than it. A tag with no `last`
+  has no data yet.
 
 If a tag does not exist, stop and offer the `manage-tags` skill. Do not write to a name that is
 not there: the Historian refuses it.
@@ -51,7 +52,8 @@ Four rules decide whether a point is actually stored:
    still answer that it was written. Filling in the past and correcting a stored value are not
    reliable through these tools: say so if that is what the user is asking for.
 2. **Never a future time.** A future-dated point is stored, and then sits ahead of every real
-   reading. Check each timestamp against the current time before writing.
+   reading. Check each timestamp against the current time before writing. If you cannot read a
+   clock in this session, the `last` timestamp of a System tag in `GetTags` is close to now.
 3. **The right type.** A value of the wrong type, such as text in a number tag, is stored as an
    empty value with good quality. It is not refused. Check every value against the tag's type
    yourself.
@@ -89,7 +91,9 @@ next, so a problem is found early. Tell the user it is being done in batches.
 
 ## Step 6: read it back, every time
 
-The tool's answer is not proof. It can say "Wrote 5 value(s)" when fewer were stored.
+The tool's answer is not proof. `WriteDataToTag` can say "Wrote 5 value(s)" when fewer were
+stored, and a point older than the tag's latest point is usually dropped with no warning at
+all. `WriteDataToMultipleTags` gives no point count, only the number of tags.
 
 1. **Read the warning.** An answer ending `WARNING: N value(s) were dropped by write policy`
    lists why: `clock skew` (seen for a point at the same time as the tag's latest point),
@@ -100,6 +104,10 @@ The tool's answer is not proof. It can say "Wrote 5 value(s)" when fewer were st
    tag, so read a long load back in slices.
 3. **Report what is there**, not what was sent: how many points landed, the first and last, and
    every point that is missing or came back empty, with the likely reason from the rules above.
+
+When comparing, allow for how values read back: `true` and `false` come back as `1` and `0`,
+and a first line dated in year `0001` with an empty value is not one of your points. It means
+the tag had no value before the range you read.
 
 If points are missing, do not simply send them again. Work out which rule they broke, tell the
 user, and agree what to do.
