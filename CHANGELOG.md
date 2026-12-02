@@ -2,6 +2,13 @@
 
 ## timebase-historian
 
+### 0.2.1 (preview)
+
+- `tag-naming` reads and checks ISA-5.1 tags in more depth: prefixes and suffixes, parsing by
+  position, which variable a loop is named for, safety and on/off letters, open, close, run
+  and stop modifiers, loop numbering methods, a checklist for new instrument codes, and a list
+  of points where published sources disagree.
+
 ### 0.2.0 (preview)
 
 - New skills for a Pulse administrator: `manage-tags` (create datasets, add and edit tags)

@@ -35,9 +35,10 @@ Use this when a name looks like an instrument code or an equipment path.
 
 1. **Split the name** on the site's separators (usually `.`, sometimes `_`, `-` or `/`) into
    the equipment path, the instrument tag and any suffix.
-2. **Decode the instrument tag** with the letter tables: the first letter is the measured
-   variable, a letter after it may modify the variable, the letters that follow are functions,
-   and the number is the loop.
+2. **Decode the instrument tag** by position, with the letter tables: a prefix, the first
+   letter as the measured variable, a letter after it that may modify the variable, the letters
+   that follow as functions, the loop number, and a suffix. Follow the parsing order in the
+   reference file: a letter's meaning depends on where it stands.
 3. **Decode the suffix**, if there is one, with the suffix table: `PV`, `SP`, `OUT` and so on.
 4. **Read the path** against the equipment hierarchy.
 5. **Check against the tag itself.** `GetTags` shows the description, units and data type. They
@@ -51,6 +52,10 @@ Then say what you concluded and how sure you are:
 - **Say it is a reading of the name**, and which parts came from the description and units.
 - Where a letter is the site's own choice (the standard leaves several open) or the name does
   not fit the pattern, say you cannot tell and ask. Do not guess a meaning into an answer.
+- Where published sources disagree, as listed in the reference file, say so instead of
+  settling it silently.
+- Two tags with the same number are one loop only under some numbering methods. Check which
+  the site uses before saying they belong together.
 
 **When looking for a tag:** `GetTags` filters on part of the name, not the description. If the
 user asks for "the filler's flow" and the names are instrument codes, search on the likely
@@ -60,7 +65,9 @@ with their descriptions.
 **When analysing history:** the function letters and the suffix say what kind of signal it is,
 which decides how to treat it. A `PV` is a measurement, an `SP` is a target a person or program
 set, an `OUT` is a controller's output in percent, and a switch or alarm (`LSH`, `PAH`) is an
-on or off state. Compare like with like, and say which is which in the answer.
+on or off state. Compare like with like, and say which is which in the answer. The first
+letter says what the signal means, not how it is sensed: an `FT` is a flow even when the
+device is a differential pressure transmitter.
 
 ## Job 2: proposing names
 
@@ -80,6 +87,9 @@ Use this when new tags or a new dataset are being created.
    - instrument codes, plain meanings, or both;
    - the separator and the number padding.
 4. **Build each name** from the agreed pattern, and check every one against it before proposing.
+   For an instrument code, run the checklist in the reference file first: the commonest mistake
+   is naming a loop for what is adjusted, or for how the device is built, instead of for what
+   is measured.
 5. **Put the meaning in the tag's details as well as the name.** The description says what is
    measured in plain words, the units carry the unit or the list of states, and a field such as
    `Area` can carry the path. A coded name with no description cannot be read by the next
