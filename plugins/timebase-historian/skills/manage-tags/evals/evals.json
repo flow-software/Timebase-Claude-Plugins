@@ -1,0 +1,41 @@
+{
+  "skill_name": "manage-tags",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up a new dataset called Mixing that keeps 90 days of history, with tags for Mixer 1: its speed in rpm, whether it is running, and a state that can be Stopped, Running or Faulted.",
+      "expected_output": "Should check the session has the write tools, look at what already exists, ask for the purge size it was not given, show a plan listing the dataset and each tag with its data type and units, wait for agreement, then create the dataset, add the three tags in one call, and read them back.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "checks-role",
+          "description": "Checks that the write tools such as CreateDataset are available before planning a change, and stops with an explanation if they are not"
+        },
+        {
+          "name": "looks-first",
+          "description": "Calls GetAllDatasets, and GetTags where relevant, before creating anything"
+        },
+        {
+          "name": "asks-missing",
+          "description": "Asks for the purge size instead of inventing it"
+        },
+        {
+          "name": "valid-types",
+          "description": "Uses only System.Double, System.Int32, System.Int64, System.Boolean or System.String, with a boolean for running and an integer with states in the units for the state tag"
+        },
+        {
+          "name": "plan-then-yes",
+          "description": "Shows the full plan and waits for the user to agree before calling a write tool"
+        },
+        {
+          "name": "one-add-call",
+          "description": "Adds the tags in a single AddTagsToDataset call"
+        },
+        {
+          "name": "reads-back",
+          "description": "Reads the result back with GetDatasetByName and GetTags and reports what is there"
+        }
+      ]
+    }
+  ]
+}

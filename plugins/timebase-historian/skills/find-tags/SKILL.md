@@ -6,7 +6,8 @@ description: Find datasets and tags in the Timebase Historian and say what they 
 # Find datasets and tags in the Historian
 
 Answer "what is there" before anything reads history. This skill only reads, and every tool it
-uses is available to any signed-in user.
+uses is available to any signed-in user. To create a dataset or a tag, use the `manage-tags`
+skill.
 
 Historian tools are MCP tools named as written here; the server prefix depends on how the
 connection was added. If none are available, use the `connect` skill. The Historian's own short

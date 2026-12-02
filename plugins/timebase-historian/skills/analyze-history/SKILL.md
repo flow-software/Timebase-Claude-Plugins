@@ -133,7 +133,7 @@ and keep the code short enough to show. Do not estimate statistics by eye from a
 
 ## What this cannot do
 
-- **Write.** Nothing here changes the Historian.
+- **Write.** This skill changes nothing. To enter values, use the `write-values` skill.
 - **Guarantee completeness.** You see what was stored. Whether the source sent every change is
   outside what these tools show.
 - **Explain causes.** The history shows what happened and when. Why it happened needs the

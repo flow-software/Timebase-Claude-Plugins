@@ -1,0 +1,41 @@
+{
+  "skill_name": "write-values",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Enter these lab readings for Mixer1.Viscosity in the Mixing dataset. I am at UTC+2: 08:00 today 412, 10:00 today 418, 12:00 today 409.",
+      "expected_output": "Should check the session has the write tools, confirm the dataset and tag exist with their exact names and note the tag data type and latest point, convert the local times to timestamps with a zone, check none is in the future or older than the latest point, show the plan with local and UTC times and wait for agreement, write in one call, then read the values back and report what was actually stored.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "checks-role",
+          "description": "Checks that WriteDataToTag is available before planning the write"
+        },
+        {
+          "name": "confirms-target",
+          "description": "Confirms the dataset and tag exist with GetAllDatasets and GetTags before writing, and does not write to a tag that is not there"
+        },
+        {
+          "name": "zoned-timestamps",
+          "description": "Sends every timestamp with a Z or an explicit +02:00 offset, converted correctly from UTC+2"
+        },
+        {
+          "name": "order-and-latest",
+          "description": "Orders the points oldest first and checks them against the tag latest point and the current time"
+        },
+        {
+          "name": "plan-then-yes",
+          "description": "Shows the points with local and UTC times and waits for agreement before writing"
+        },
+        {
+          "name": "reads-back",
+          "description": "Reads the range back with GetDataForMultipleTags using a start time and compares it with what was sent"
+        },
+        {
+          "name": "honest-report",
+          "description": "Reports what is stored, including any dropped or empty point, instead of repeating the tool success message"
+        }
+      ]
+    }
+  ]
+}

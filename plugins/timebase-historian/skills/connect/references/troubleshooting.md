@@ -11,6 +11,7 @@
 | Works for about an hour, then every call fails until the user signs in again | The `Claude` client lacks `offline_access` in its Scopes or `refresh_token` in its Grant Types | Add both to the client in Pulse and sign in again |
 | Certificate or TLS error | The Historian or Pulse certificate is issued by Pulse's private root CA, which this machine does not trust, or the certificate does not cover the name used | Install the Pulse root CA (from Pulse's Certificates page) in the workstation's trusted root store. Check the address matches a name on the certificate |
 | The browser sign-in page does not load | Pulse's public address does not resolve from this machine | The sign-in goes to Pulse's public address, not to the Historian. That name must resolve from the workstation. A site configuration fix for the Pulse administrator |
+| Signed in, but there is no tool to create a dataset, add a tag or write a value | The account does not hold the Administrator role in Pulse. The Historian hides the write tools from it | The role comes from the user, not the client. Sign in with an administrator account or ask the Pulse administrator for the role |
 | `GetLogs` answers that it requires the `pulse:administrator` role | It answers administrators only | Sign in with an administrator account if you need the logs |
 | A parsing failure, or "response was not valid MCP" | The address is slightly wrong | It must end in `/mcp`, with no trailing slash and no extra path |
 | Nothing reaches the endpoint | Port `4512` is blocked or not published from the container | Confirm the port is reachable from this machine |
@@ -19,6 +20,7 @@
 
 ## What the Historian's MCP server does not do
 
-- It writes nothing: no datasets, tags or values.
+- It deletes nothing: there is no tool to remove a dataset, a tag or a value.
+- It gives no write access to a component token, or to a user without the administrator role.
 - It does no averaging, resampling or other calculation. It returns stored points.
 - It reaches no files and runs no commands on the Historian host.

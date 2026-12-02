@@ -11,7 +11,8 @@ That needs **Historian and Pulse 2.0.2 or later** and one setup step by the site
 administrator.
 
 The Historian publishes its MCP server at `https://<historian-host>:4512/mcp` (Streamable HTTP).
-It is secured by Pulse, the Timebase identity service. Everything on it only reads.
+It is secured by Pulse, the Timebase identity service. Everyone who signs in can read; only a
+Pulse administrator can create or change anything.
 
 ## Rules for this skill
 
@@ -32,7 +33,8 @@ they are missing.
 | What you find | Meaning | Go to |
 |---|---|---|
 | No Historian tools | No address entered, not connected, or not signed in | Step 2 |
-| The four tools | Connected | Step 4 to verify |
+| The four tools, and no `CreateDataset` | Connected, signed in without the administrator role | Step 4 to verify |
+| The four tools and `CreateDataset`, `AddTagsToDataset`, `WriteDataToTag` | Connected as an administrator | Step 4 to verify |
 
 The user can run `/mcp` inside Claude Code to see the entry and its state. This plugin's own
 connection is listed there as `plugin:timebase-historian:historian`.
@@ -87,16 +89,29 @@ The session renews itself silently. After seven days without use, the user signs
 Call `GetAllDatasets`. A list of datasets, or "No datasets exist in the historian" on an empty
 one, proves the connection and the token.
 
-## What a signed-in user can do
+## Roles: read versus administrator
 
-Every signed-in Pulse user gets the same ten tools, and all of them only read: the four data
-tools, the skill and agent tools, and `GetLogs`.
+What a caller can do depends on who signed in, not on the client.
 
-- **Nothing here writes.** There is no tool to create a dataset, add a tag or write a value.
-  Those are done in the Historian's own interface or through its API.
-- **`GetLogs` answers administrators only.** For anyone else it says it requires the
-  `pulse:administrator` role. That is expected, not a broken connection.
+| Caller | Tools |
+|---|---|
+| Any signed-in Pulse user | 10 read tools: the four data tools, the skill and agent tools, and `GetLogs` |
+| A signed-in user who holds the Pulse Administrator role | All 16: the reads plus `CreateDataset`, `UpdateDataset`, `AddTagsToDataset`, `UpdateTagInDataset`, `WriteDataToTag` and `WriteDataToMultipleTags` |
+
+- The write tools are filtered per caller: a non-administrator does not see them at all, and a
+  call by name is refused. "There is no tool to create a dataset" means the session is read
+  only.
+- **`GetLogs` is listed for everyone but answers administrators only.** For anyone else it
+  says it requires the `pulse:administrator` role. That is expected, not a broken connection.
+- Granting write access means making that person a Pulse administrator, which carries
+  everything else that role carries. That is the site's decision, not something to work
+  around.
+- There is no tool to delete a dataset, a tag or a value. That is done in the Historian's own
+  interface.
 - Every signed-in user can read every dataset.
+
+After signing in, report which role the session has: say whether `CreateDataset` is among the
+tools.
 
 ## Before 2.0.2
 
