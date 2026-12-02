@@ -1,0 +1,37 @@
+{
+  "skill_name": "find-tags",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "What data do we have for the filler in the Packaging dataset, and what is its speed right now?",
+      "expected_output": "Should confirm the dataset exists with its exact name, search tags with GetTags using the contains filter instead of listing everything, report the user tags and leave out system tags, and answer the current speed from the tag's last point with its timestamp and quality, without reading history.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses-contains",
+          "description": "Calls GetTags with a contains filter such as filler, not an unfiltered listing"
+        },
+        {
+          "name": "exact-names",
+          "description": "Reports exact tag names with their descriptions"
+        },
+        {
+          "name": "skips-system",
+          "description": "Does not present the System bucket's tags as the filler's data"
+        },
+        {
+          "name": "last-value",
+          "description": "Answers the current speed from the last stored point, with its time and quality, without a history read"
+        },
+        {
+          "name": "unchanged-not-missing",
+          "description": "Does not describe a tag with an older last timestamp as having no data; says it is unchanged since then"
+        },
+        {
+          "name": "timezone",
+          "description": "States the time zone of any timestamp it reports"
+        }
+      ]
+    }
+  ]
+}

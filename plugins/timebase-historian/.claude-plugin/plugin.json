@@ -1,0 +1,34 @@
+{
+  "name": "timebase-historian",
+  "description": "Find tags and read, summarise and compare process history in the Timebase Historian from Claude Code over the Historian MCP server (preview)",
+  "version": "0.1.0",
+  "author": {
+    "name": "Flow Software"
+  },
+  "repository": "https://github.com/flow-software/Timebase-Claude-Plugins",
+  "license": "MIT",
+  "keywords": ["flow", "timebase", "historian", "time-series", "process-data", "tags", "mcp"],
+  "userConfig": {
+    "historianUrl": {
+      "type": "string",
+      "title": "Historian MCP address",
+      "description": "Your Historian server's MCP address over HTTPS, ending in /mcp. Example: https://historian.example.com:4512/mcp",
+      "required": true
+    }
+  },
+  "skills": "./skills/",
+  "commands": [],
+  "agents": [],
+  "hooks": {},
+  "mcpServers": {
+    "historian": {
+      "type": "http",
+      "url": "${user_config.historianUrl}",
+      "oauth": {
+        "clientId": "Claude",
+        "callbackPort": 8765
+      }
+    }
+  },
+  "lspServers": {}
+}

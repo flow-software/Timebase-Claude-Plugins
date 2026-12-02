@@ -11,6 +11,11 @@
       "name": "timebase-atlas",
       "source": "./plugins/timebase-atlas",
       "description": "Timebase Atlas over MCP: connect, build domains and libraries, map instances, query with Cypher (preview)"
+    },
+    {
+      "name": "timebase-historian",
+      "source": "./plugins/timebase-historian",
+      "description": "Timebase Historian over MCP: connect, find tags, read and analyse process history (preview)"
     }
   ]
 }
