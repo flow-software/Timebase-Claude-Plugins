@@ -47,6 +47,10 @@ GetTags(datasetName: "Packaging", contains: "speed")
 - `contains` is plain text, not a pattern. `Filler` works; `Filler*.Speed` does not.
 - It matches the **name** only, not the description. If a search on the user's word finds
   nothing, try the vendor's abbreviation, a shorter fragment, or list the dataset in full once.
+- **When names are instrument codes or equipment paths** (`FIC-101.PV`,
+  `Packaging.Line1.Filler1.TT-205`), use the `tag-naming` skill. It decodes them with the ISA
+  conventions, so a request for "the filler's flow" becomes a search on `FT`, `FI` or `FIC`,
+  and it says which other tags belong to the same loop.
 - When a name fragment matches many tags, show the user the candidates and let them choose. Do
   not pick one for them.
 
@@ -86,7 +90,9 @@ Each tag line gives the name, the data type in brackets, the description, then o
 
 ## Reporting
 
-- Give exact names in code formatting, with the description and unit beside each.
+- Give exact names in code formatting, with the description and unit beside each. Where a name
+  is a code, add what it reads as, and say when that reading comes from the name alone and not
+  from the tag's description.
 - Convert timestamps to the user's time zone if they gave one, and say which zone you used.
   Otherwise report UTC and say so.
 - If nothing matches, say what you searched for and in which dataset, and offer the next

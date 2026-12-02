@@ -59,6 +59,7 @@ After seven days without use you are asked to sign in again.
 | `/timebase-historian:analyze-history` | Read history and work out trends, averages, running and stopped time, changes and comparisons |
 | `/timebase-historian:manage-tags` | Administrators: create a dataset, add tags with their type, description and units, edit a tag, change a dataset's retention |
 | `/timebase-historian:write-values` | Administrators: write values to existing tags, and check what was actually stored |
+| `/timebase-historian:tag-naming` | Read tag names written as instrument codes and equipment paths, and propose names for new tags, using the ISA-5.1, ISA-95 and ISA-88 conventions |
 
 Claude also loads a skill by itself when a request matches it.
 
@@ -67,9 +68,13 @@ Claude also loads a skill by itself when a request matches it.
 - **Read for everyone, write for administrators.** The Historian shows its six write tools
   only to a user signed in with the Pulse Administrator role. Anyone else does not see them,
   and a call by name is refused. The plugin adds no access of its own.
-- **Nothing is changed without a yes.** The two write skills show exactly what will be created
-  or written and wait for your agreement, then read the result back and report what is
-  actually there.
+- **Nothing is changed without a yes, twice.** The two write skills show exactly what will be
+  created or written and wait for your agreement. Then the Historian makes Claude Code ask you
+  again before each write call, even if you allowed the tool, and that cannot be switched
+  off. Afterwards the skill reads the result back and reports what is actually there.
+- **Your naming convention comes first.** New tags follow the pattern your existing tags use.
+  Where there is none, the skills propose one from the ISA conventions and agree it with you
+  before creating anything. Existing tags are never renamed.
 - **Nothing can be deleted or undone.** There is no tool to delete a dataset, a tag or a value.
   Lowering a dataset's retention removes older history for good, and the skill says so before
   doing it.
@@ -84,13 +89,16 @@ Claude also loads a skill by itself when a request matches it.
 
 ## Known limits of the preview
 
-- **Writes append.** A value older than, or at the same time as, a tag's latest point may not
-  be stored, so filling in the past and correcting a stored value are not reliable. A value
-  of the wrong type is stored as empty. The `write-values` skill checks for both and reads
-  every write back.
-- **Claude Code asks before each write only if your permissions say so.** The write tools are
-  marked as changing data, but unlike deletes in Atlas they are not forced to ask every time.
-  Do not auto-approve them.
+- **A stored value cannot be corrected.** A write at a timestamp that already holds a value
+  does not replace it. A value of the wrong type is stored as empty. The `write-values` skill
+  checks for both and reads every write back.
+- **Late data takes a moment.** A value older than a tag's latest point is stored when it is
+  within the dataset's late-data age, about a minute after the write, and is marked as late.
+- **No unattended writes.** Because Claude Code must ask a person before every write, a
+  scheduled or scripted run cannot create or write anything.
+- **The naming tables are a summary.** `tag-naming` covers the ISA letters and levels in
+  common use and always puts your site's own convention first. It is not a copy of the
+  standards.
 - **Large reads.** A long period over many tags is a large answer, and the Historian has no
   server-side summary yet. The skill reads in slices and narrows the period, but a question
   spanning weeks of fast-changing tags will be slow.

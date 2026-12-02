@@ -9,6 +9,10 @@
 - `connect` explains read versus administrator access.
 - A user without the administrator role still gets the read skills only: the Historian hides
   the write tools from them.
+- New skill `tag-naming`: reads tag names written as ISA-5.1 instrument codes and ISA-95 or
+  ISA-88 equipment paths, and proposes names for new tags. `find-tags`, `analyze-history` and
+  `manage-tags` use it. The site's own convention always comes first.
+- Every write asks you to confirm in Claude Code, and an unattended run cannot write.
 
 ### 0.1.0 (preview)
 

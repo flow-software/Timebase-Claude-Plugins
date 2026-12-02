@@ -60,7 +60,8 @@ person who signed in.
 **Historian:**
 
 - Any Pulse user can find tags and read history.
-- Only a Pulse administrator can create datasets, add or edit tags, and write values.
+- Only a Pulse administrator can create datasets, add or edit tags, and write values, and
+  Claude Code asks before each one.
 - Nothing can be deleted through it.
 
 **Atlas:**
