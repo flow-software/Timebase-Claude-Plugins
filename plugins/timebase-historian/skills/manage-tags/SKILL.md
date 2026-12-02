@@ -155,6 +155,7 @@ The answer begins `ERROR:` and says why. The common ones:
 | These tags already exist | Remove them from the list, or change them with `UpdateTagInDataset` |
 | Not a data type the Historian stores | Use one of the five listed above |
 | The dataset could not be found | Check the exact name with `GetAllDatasets`. Names are case-sensitive |
+| `MCPTool requires permission`, with no `ERROR:` | Claude Code could not ask a person to confirm, because the run is unattended. This is the client's denial, not the Historian's, and agreeing in the message does not get past it | Run it in an interactive session and approve the prompt |
 
 ## What this cannot do
 

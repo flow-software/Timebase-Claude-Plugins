@@ -138,6 +138,7 @@ The answer begins `ERROR:` and nothing was written.
 | No such tag in dataset | Check the exact name with `GetTags`, or add the tag with `manage-tags` |
 | The timestamp has no time zone | Add `Z` or an offset to every timestamp |
 | Not valid JSON | Fix the JSON. `tvqsJson` is an array; `dataJson` is an object of arrays |
+| `MCPTool requires permission`, with no `ERROR:` | Claude Code could not ask a person to confirm, because the run is unattended. This is the client's denial, not the Historian's, and agreeing in the message does not get past it | Run it in an interactive session and approve the prompt |
 
 ## What this cannot do
 

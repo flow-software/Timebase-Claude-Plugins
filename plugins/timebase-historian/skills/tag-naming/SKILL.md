@@ -70,7 +70,9 @@ Use this when new tags or a new dataset are being created.
    if this one is new. Work out the separator, the order of the parts, the capitalisation, how
    numbers are padded, and whether instruments are named by code or by meaning.
 2. **A convention exists: follow it exactly**, even where it differs from the standard. Say
-   which existing tags you took the pattern from.
+   which existing tags you took the pattern from. Where the site names tags by meaning, name a
+   switch or an alarm by meaning too (`Filler1.BowlLevelHighHigh`), and offer to put the
+   instrument code in the description so the tag can still be matched to the drawings.
 3. **No convention exists: propose one, and get it agreed before any tag is created.** Offer the
    pattern in the reference file, with two or three example names built from the user's own
    equipment. Ask:
