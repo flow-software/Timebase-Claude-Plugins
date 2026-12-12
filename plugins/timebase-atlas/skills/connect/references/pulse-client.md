@@ -21,8 +21,12 @@ What the setting means for the site:
   hides it.
 - **Anyone with a Pulse account can sign in through it**, and gets exactly the access their own
   account has. There is no consent screen.
-- **To cut every session at once**, disable the client. Sign-in and renewal through it are
-  refused until it is enabled again.
+- **To stop every session at once**, disable the client. Sign-in and renewal through it are
+  refused until it is enabled again. This is a pause: a session that has not expired carries on
+  when the client is enabled again.
+- **To end those sessions for good**, delete the client. Pulse removes the sign-ins issued
+  through it, so each user has to sign in again. There is no secret to rotate, so this is the
+  way to revoke access.
 
 Nothing changes on a user's account. The role the user already holds is what the token carries.
 
