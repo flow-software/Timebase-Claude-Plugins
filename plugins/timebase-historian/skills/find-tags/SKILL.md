@@ -15,7 +15,7 @@ guides are available through `GetSkill`: `historian_dataset_concept` and
 `historian_tag_concept`. Read them if a term here is unclear, and prefer them where they differ
 from this file, because they match the Historian you are connected to.
 
-## How the Historian is organised
+## How the Historian is organized
 
 - A **dataset** is a named group of related tags, such as one process area or one data source.
 - A **tag** is one stream of values over time. It has a data type, and often a description,
@@ -99,3 +99,5 @@ Each tag line gives the name, the data type in brackets, the description, then o
   search. Do not invent a tag name.
 - To go on to trends, statistics or comparisons, use the `analyze-history` skill with the exact
   dataset and tag names found here.
+- To show these tags on equipment in Timebase Atlas, the `timebase-atlas` plugin's
+  `bind-historian-tags` skill takes the exact dataset and tag names found here.

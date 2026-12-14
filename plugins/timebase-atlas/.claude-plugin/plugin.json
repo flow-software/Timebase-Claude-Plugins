@@ -1,7 +1,7 @@
 {
   "name": "timebase-atlas",
-  "description": "Model, populate, query and explain Timebase Atlas domains and libraries from Claude Code over the Atlas MCP server (preview)",
-  "version": "0.1.0",
+  "description": "Model, populate, bind, calculate, query, review and explain Timebase Atlas domains and libraries from Claude Code over the Atlas MCP server (preview)",
+  "version": "0.2.0",
   "author": {
     "name": "Flow Software"
   },
@@ -28,7 +28,8 @@
   "agents": [
     "./agents/architect.md",
     "./agents/builder.md",
-    "./agents/domain-analyst.md"
+    "./agents/domain-analyst.md",
+    "./agents/reviewer.md"
   ],
   "hooks": {},
   "mcpServers": {

@@ -21,7 +21,7 @@
         },
         {
           "name": "aggregates-not-raw",
-          "description": "Summarises the 24 hours with aggregates such as max and avg per filler instead of returning every sample"
+          "description": "Summarizes the 24 hours with aggregates such as max and avg per filler instead of returning every sample"
         },
         {
           "name": "handles-uncompiled",

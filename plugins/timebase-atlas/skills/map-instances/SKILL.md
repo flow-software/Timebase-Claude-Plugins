@@ -71,6 +71,17 @@ the domain (`GetInstanceMapDefinition` shows it as `bound path=...`), or from th
 copy it from the Binding path picker in the Atlas interface or from the source system. If you do
 not have it, leave the property unbound and say so.
 
+For a Timebase Historian source, the `bind-historian-tags` skill finds the tags, builds the path
+for a whole series and verifies the values. For a value Atlas should work out from other
+properties, use the `calculate-properties` skill.
+
+- **Links to another domain**, if any. A relationship definition can have one end in another
+  domain (`targetDomain` or `sourceDomain`, never both, never on containment), and a Reference
+  strategy can read another domain's instance. The far end is not checked when saved, so get
+  the other domain's name and the exact instance ids from the user or by querying that domain.
+  The reference has the fields; this needs an Atlas release that lists them on
+  `AddInstanceMapDefinitions`.
+
 ## Step 4: plan the definitions and show the user
 
 1. Collapse the entity list into series. One definition each.
@@ -115,7 +126,10 @@ Definitions change nothing in the queryable model until the domain is compiled.
 1. `CompileDomain`. On a validation failure nothing is built; fix every reported error and
    compile again. Common instance rules: `I-A8` (a `[Name]` with no column, or a column no
    template uses), `I-A7` (malformed column `data`), `I-B10` (a `sources` binding path no
-   connector advertises).
+   connector advertises), `I-B19` (a calculated argument naming an instance that does not
+   exist), `I-B24` (a containment relationship with an end in another domain). A compile that
+   succeeds can still list `functionErrors`: those functions did not compile and every property
+   calculated by them reads null.
 2. Compare `instanceCount` and `edgeCount` in the compile result with the plan. An off-by-one is
    a real finding. `entityCount` is larger: it also counts edges and one strategy node per
    property value.
@@ -142,6 +156,9 @@ its first sample arrives; one that stays null usually has a binding path that ma
 connector advertises, or an offline connector. A measurement that reads as a date or a huge
 number is a scalar property bound to a timestamp-value-quality source: fix the range in the
 ontology. Quality `192` is Good, `0` is Bad.
+
+   If a relationship has an end in another domain, query it with the far end untyped and call
+   `FollowProxyNode` on a returned `proxyRef` to confirm it reaches the intended instance.
 
 4. Report: files, definitions, instances and edges created, every definition without a `map` and
    why, anything left unbound, and the compile result.

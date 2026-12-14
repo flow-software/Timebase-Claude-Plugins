@@ -1,7 +1,7 @@
 # timebase-historian (preview)
 
 Skills that let Claude Code work with the Timebase Historian over the Historian MCP server:
-connect, find datasets and tags, read, summarise and compare process history, and, for a Pulse
+connect, find datasets and tags, read, summarize and compare process history, and, for a Pulse
 administrator, create datasets and tags and write values.
 
 It bundles the Historian connection: you enter your Historian address, sign in to Pulse in the
@@ -71,7 +71,7 @@ Claude also loads a skill by itself when a request matches it.
 - **Nothing is changed without a yes, twice.** The two write skills show exactly what will be
   created or written and wait for your agreement. Then the Historian makes Claude Code ask you
   again before each write call, even if you allowed the tool, and that cannot be switched
-  off. Afterwards the skill reads the result back and reports what is actually there.
+  off. Afterward the skill reads the result back and reports what is actually there.
 - **Your naming convention comes first.** New tags follow the pattern your existing tags use.
   Where there is none, the skills propose one from the ISA conventions and agree it with you
   before creating anything. Existing tags are never renamed.

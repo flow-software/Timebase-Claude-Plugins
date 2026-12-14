@@ -16,13 +16,17 @@ One entry of the `definitions` array passed to `AddInstanceMapDefinitions`.
 | `map` | no | The columns the placeholders read. Absent only on the root or an explicit one-off |
 | `properties` | no | Property strategies, keyed by full property address |
 | `source`, `target` | relationship definitions only | Instance id templates naming the two ends. Set both, and only when `type` is a relationship |
+| `sourceDomain`, `targetDomain` | no | Relationship definitions only: the other domain that holds that end. One end only. See "An end in another domain" |
+| `sourceBranch`, `targetBranch` | no | Only together with that end's domain: the branch of the other domain to pin the end to |
 | `sources` | no | Connector rowsets that feed the columns (master data only) |
 
 ## Placeholders
 
 - **Square brackets only**: `Tank-[Num]`, `[Site].[Line]`. Never curly braces.
 - A placeholder names a `map` column. It may be used in `instanceId`, `label`, a property `value`
-  or `bindingPath`, and `source` or `target`.
+  or `bindingPath`, `source` or `target`, a relationship end's domain, and a Reference
+  strategy's `instanceUri` and `domain`. It is not filled in inside a Calculated strategy's
+  `arguments`.
 - A format after a comma pads numbers: `[Num, 00]` turns `1` into `01`.
 - Every `[Name]` needs a column and every column must be used by at least one `[Name]` (rule
   `I-A8`; both directions are errors). Fix a violation by using the column or adding the missing
@@ -83,6 +87,47 @@ A relationship instance is its own definition, never a field on an entity defini
 - Edge properties go in `properties` like any other definition.
 - Each row becomes one edge from its source instance to its target instance.
 
+### An end in another domain
+
+A relationship can join an instance of this domain to an instance of **another domain**, for
+example a line in a plant domain to its cost center in a finance domain. This needs an Atlas
+release with cross-domain relationships: the `AddInstanceMapDefinitions` tool description then
+lists `sourceDomain` and `targetDomain`. If it does not, the connected Atlas cannot do this.
+
+- Set `targetDomain` (or `sourceDomain`) to the other domain's name. `target` (or `source`) is
+  then an instance id in **that** domain. The name may use a `[placeholder]`.
+- **One end only.** Never set `sourceDomain` and `targetDomain` together: the other end always
+  stays in this domain.
+- **Not on containment.** A relationship rooted in `contains` cannot name a domain (rule
+  `I-B24`). An instance is contained by something in its own domain.
+- `targetBranch` (or `sourceBranch`) pins that end to a named branch of the other domain. It is
+  valid only together with that end's domain. Left out, the end is read from the same branch
+  name as this map. Pin only when the user asks for a fixed branch.
+- **The far instance is not checked when you save.** A wrong id or domain is accepted and
+  compiles. The end becomes a proxy node that leads nowhere. After compiling, query the edge and
+  follow it with `FollowProxyNode` to confirm it reaches the instance you meant (see the
+  `query-atlas` skill's reference, "Proxy nodes").
+- The relationship type is one of this domain's own or imported relationships, as for any
+  other relationship definition.
+- To remove a domain or branch from an end, name the field in `clear`.
+
+```json
+{
+  "fileName": "packaging.map.json",
+  "id": "line-cost-center",
+  "name": "Line to cost center",
+  "type": "urn:atlas:ontology:packaging-plant:chargedTo",
+  "instanceId": "chargedTo-Line-[Num]",
+  "source": "Plant.Line-[Num]",
+  "target": "CC-[CostCenter]",
+  "targetDomain": "finance",
+  "map": [
+    { "name": "Num", "data": "1-4" },
+    { "name": "CostCenter", "data": "4100,4100,4200,4300" }
+  ]
+}
+```
+
 ## Property strategies
 
 `properties` is an object keyed by the **full property address**; each value is a list of
@@ -102,7 +147,7 @@ strategy entries.
 | `BoundStrategy` | `bindingPath` | Live from a connector. May use `[Column]`, so one definition binds a whole series |
 | `CalculatedStrategy` | `functionUri`, `arguments` | Computed by a function defined in the ontology or a library |
 | `CompositeStrategy` | `members` | For a property ranged at a data type: each field sourced by its own strategy. `members` is keyed by the full field property address (see `GetOntologyDataType`) |
-| `ReferenceStrategy` | `instanceUri`, `propertyUri` | This property is another instance's property, read live. The ranges must match |
+| `ReferenceStrategy` | `instanceUri`, `propertyUri`, optional `domain`, `branch` | This property is another instance's property, read live. The ranges must match. See "References" |
 | `NullStrategy` | - | Explicitly unset |
 
 An optional `validFrom` (ISO 8601) on an entry makes the strategy apply from that time, so a
@@ -132,11 +177,39 @@ Read the roster with `GetOntologyEnumType`.
 - A property bound to a timestamp-value-quality source must be ranged at `TVQ` (or another data
   type) in the ontology. If it is a scalar, fix the ontology first; do not bind it.
 
+### References
+
+A `ReferenceStrategy` makes this property show another instance's property, read live.
+
+- `instanceUri`: the other instance's id. `propertyUri`: the full address of its property.
+- `domain` (optional): the other domain's name when the instance is not in this domain. It may
+  use a `[placeholder]`. Left out, the instance is in this domain.
+- `branch` (optional, only together with `domain`): pins the read to that branch of the other
+  domain. Left out, it reads the same branch name as this map. A pin is kept through a merge.
+- A target in another domain is not checked when you save. One that cannot be found is reported
+  when the value is read, so read the property after compiling.
+- `domain` and `branch` need an Atlas release with cross-domain relationships.
+
 ### Calculated arguments
 
-Each entry of `arguments`: `type` (`literal` with `value`, or `propertyRef` with `propertyUri`),
-`parameter` (the function parameter's name), `order` (position), and optionally `instanceUri` on
-a `propertyRef` to read from another instance instead of this one.
+Both `functionUri` and `arguments` are required (rule `I-A6`). A function with no parameters
+takes `"arguments": []`. Each entry of `arguments`:
+
+| Field | Meaning |
+|---|---|
+| `type` | `propertyRef` to read a property, or `literal` for a fixed value |
+| `parameter` | Which function parameter this fills: the parameter's address, `urn:atlas:ontology:{domain-or-library}:param/{name}`, or its bare name. This is what joins an argument to a parameter. Position is not used |
+| `propertyUri` | For `propertyRef`: the full address of the property to read |
+| `value` | For `literal`: the fixed value |
+| `instanceUri` | Optional, on a `propertyRef`: read the property from that instance instead of this one. It cannot name another domain |
+
+`[Column]` placeholders are not filled in inside `arguments`: a literal `value` and an
+`instanceUri` are taken as written for every instance the definition makes. For a constant that
+differs per instance, give the instance a static property and bind it with a `propertyRef`.
+
+`order` is not needed. A `parameter` that matches none of the function's parameters is not an
+error: that input reads as zero or empty (rule `I-B22`, a warning). The `calculate-properties`
+skill covers functions and calculated properties end to end.
 
 ## Rowset definitions (`sources`)
 
@@ -153,4 +226,5 @@ instead of literal values, and one instance is created per row.
 
 `UpdateInstanceMapDefinitions` entries are addressed by `id`. Omitted fields are unchanged;
 `sources`, `map` and `properties` are replaced whole when supplied. To erase a field, name it in
-`clear` (any of `sources`, `map`, `properties`, `label`, `source`, `target`).
+`clear` (any of `sources`, `map`, `properties`, `label`, `source`, `target`, `sourceDomain`,
+`sourceBranch`, `targetDomain`, `targetBranch`).

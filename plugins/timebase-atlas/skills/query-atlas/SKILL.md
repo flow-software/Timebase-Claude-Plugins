@@ -91,7 +91,19 @@ RETURN a.Label AS Asset, min(v.Value) AS Min, max(v.Value) AS Max, avg(v.Value) 
 ```
 
    A `WHERE` directly after `UNWIND` is a syntax error. With no window you get the source's
-   default recent lookback. `valueAt()` returns the current value, not a past one.
+   default recent lookback (typically the last hour), never all history. Put the type that
+   declares the property on the node (`(a:Agitator)`), or the result can be one record per
+   instance. `valueAt()` returns the current value, not a past one.
+10. **Whole numbers divide to whole numbers.** `count(a) / count(b)` truncates, so a ratio reads
+    `0`. Multiply by `100.0` first. Division by zero gives null, not an error.
+11. **Text matching is case-sensitive.** `CONTAINS 'pump'` does not match `Pump`. Compare
+    `toLower(n.Label)` when the user's spelling may differ.
+12. **Only the listed functions exist.** There is no `coalesce`, `sqrt`, `pow`, `reduce` or
+    `stDev`, and `round()` takes no precision. The reference has the complete list.
+13. **A relationship can end in another domain.** That end is a proxy node: its `.Label` and
+    values are null and `isProxy` is true. It is reached only through a relationship pattern
+    with the far end untyped. Read the far instance with the `FollowProxyNode` tool; a query
+    never crosses domains. See "Proxy nodes" in the reference.
 
 ## Question to query
 
@@ -99,12 +111,16 @@ RETURN a.Label AS Asset, min(v.Value) AS Min, max(v.Value) AS Max, avg(v.Value) 
 |---|---|
 | What is there / how many | `MATCH (n:Type) RETURN n.Label` or `count(n)` |
 | What is in X / where is X | One hop on the containment relationship, anchored on `.Label` |
-| What does X feed / what is downstream / if X fails what is affected | Variable-length path forwards: `MATCH (n)-[:feeds*]->(x) WHERE n.Label = 'X' RETURN x.Label` |
+| What does X feed / what is downstream / if X fails what is affected | Variable-length path forward: `MATCH (n)-[:feeds*]->(x) WHERE n.Label = 'X' RETURN x.Label` |
 | What feeds X / root cause | Same path anchored on the far end: `MATCH (src)-[:feeds*]->(n) WHERE n.Label = 'X'` |
 | What is the value now | `RETURN n.Label, n.Prop.Value, n.Prop.Timestamp, n.Prop.Quality` |
 | How did it behave over a period | `UNWIND` with a window, whole-window `min`, `max`, `avg`, `count` |
 | Show the trend | `UNWIND`, then group by `relative(v.Timestamp, 'h')` (or `'d'`) |
 | Which events happened / top causes | `UNWIND` the record property, filter, then `ORDER BY ... DESC LIMIT` or `count(*)` per group |
+| What percentage / what share | Two counts or sums in a `WITH`, then `x * 100.0 / y` |
+| What route / how are X and Y connected | `MATCH p = shortestPath((a)-[*]->(b))`, then `[n IN nodes(p) \| n.Label]` |
+| Which types can contain or connect to which | `WHERE t IS TYPE` on a typed node, or the `List*` ontology tools |
+| What is it linked to in the other domain | The relationship with the far end untyped, then `FollowProxyNode` on `proxyRef` |
 
 Use the domain's own relationship names in place of `feeds` and `contains`.
 
@@ -112,7 +128,7 @@ Use the domain's own relationship names in place of `feeds` and `contains`.
 
 A raw signal can be tens of thousands of points a day. Decide the shape before running:
 
-- **Continuous signal** (a `TVQ` property): summarise. Whole-window statistics give one row; keep
+- **Continuous signal** (a `TVQ` property): summarize. Whole-window statistics give one row; keep
   `min` and `max` beside `avg`, because the spike is usually the point. For a trend, bucket by
   hour or day. Return individual points only on request, with a narrow window and a `LIMIT`.
 - **Discrete records** (alarms, events, work orders in a record-shaped property): filter and
@@ -131,9 +147,14 @@ A raw signal can be tens of thousands of points a day. Decide the shape before r
 | `... is not supported` | Outside the supported subset (`coalesce`, `EXISTS {}`, a pattern in `WHERE`, write clauses) | The reference lists the replacement |
 | No rows | A property name is off by case, a compound compared without `.Value`, or a window too narrow | `keys(n)`; add `.Value`; widen or drop the window |
 | A null column | Wrong property name, or `.name` instead of `.Label` | `keys(n)` |
-| A value that is a date or a huge number | A scalar property bound to a timestamp-value-quality source | A modelling fault: the property must range at `TVQ`. Report it; do not paper over it |
+| A value that is a date or a huge number | A scalar property bound to a timestamp-value-quality source | A modeling fault: the property must range at `TVQ`. Report it; do not paper over it |
 | Null value, quality 0 | No sample yet, source offline, or a binding path that matches nothing | Tell the user; `GetInstanceMapDefinition` shows the binding path the definition uses |
 | A type added recently is missing | Not compiled since the change, or the change is on another branch | Recompile; pass `branch` |
+| A ratio or percentage that is `0` on every row | Integer division | Multiply by `100.0` before dividing |
+| One row per instance from a windowed `UNWIND` | The node carries no type, or a type that does not declare the property | Put the declaring type on the node |
+| A related row with a null `.Label` and null values | The far end is in another domain (a proxy node) | `RETURN p.isProxy, p.proxyDomain, p.proxyRef`, then `FollowProxyNode` |
+| A calculated property that is null or `0` everywhere | The function did not compile, or an argument is joined to no parameter | The `calculate-properties` skill |
+| `Function '...' is not supported` | The function is not in Atlas Cypher | The reference's function list and replacements |
 
 Never report "nothing found" from an error, and never present rows you have reason to distrust
 without saying why.
@@ -147,4 +168,5 @@ without saying why.
   splicing them into the query text.
 - Show the query you ran, then say in one or two sentences what the result means for the
   question asked.
-- Cypher here is read only. To change the model use `build-domain` or `map-instances`.
+- Cypher here is read only. To change the model use `build-domain`, `map-instances`,
+  `calculate-properties` or `bind-historian-tags`.

@@ -62,7 +62,7 @@ user asks for "the filler's flow" and the names are instrument codes, search on 
 letters (`FT`, `FI`, `FIC`) and on the equipment's name or number, then confirm the candidates
 with their descriptions.
 
-**When analysing history:** the function letters and the suffix say what kind of signal it is,
+**When analyzing history:** the function letters and the suffix say what kind of signal it is,
 which decides how to treat it. A `PV` is a measurement, an `SP` is a target a person or program
 set, an `OUT` is a controller's output in percent, and a switch or alarm (`LSH`, `PAH`) is an
 on or off state. Compare like with like, and say which is which in the answer. The first
@@ -74,7 +74,7 @@ device is a differential pressure transmitter.
 Use this when new tags or a new dataset are being created.
 
 1. **Find the site's convention.** Look at the dataset's existing tags, and at other datasets
-   if this one is new. Work out the separator, the order of the parts, the capitalisation, how
+   if this one is new. Work out the separator, the order of the parts, the capitalization, how
    numbers are padded, and whether instruments are named by code or by meaning.
 2. **A convention exists: follow it exactly**, even where it differs from the standard. Say
    which existing tags you took the pattern from. Where the site names tags by meaning, name a

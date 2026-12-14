@@ -1,0 +1,49 @@
+{
+  "skill_name": "calculate-properties",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In the packaging-plant domain every Filler has a FillWeight coming from the historian. I want each filler to also show how far its fill weight is from target, as a percentage. Fillers 1 to 4 target 500 g and fillers 5 and 6 target 750 g.",
+      "expected_output": "Should ask for the branch, read the existing functions, the Filler type, the FillWeight range and the fillers definition before proposing anything, then present a plan: a TVQ-ranged result property with Value pinned, a function with a TVQ parameter given by full address and a TVQ output, and the per-filler target as a static property read by propertyRef (not a templated literal). After approval it writes the function, updates the definition without dropping its existing properties, compiles, checks functionErrors, and verifies a value by hand.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "reads-before-writing",
+          "description": "Reads existing functions and the type, property range and instance map definition (ListOntologyFunctions, GetOntologyNode or GetOntologyProperty, GetInstanceMapDefinition) before any write"
+        },
+        {
+          "name": "tvq-end-to-end",
+          "description": "Declares the reading parameter and the output as TVQ and ranges the result property at TVQ with Value pinned to xsd:double, instead of xsd:double throughout"
+        },
+        {
+          "name": "full-address-type",
+          "description": "Passes TVQ to the function tool as its full address (urn:atlas:ontology:atlas-common:TVQ), not as atlas-common:TVQ"
+        },
+        {
+          "name": "body-is-statements",
+          "description": "Writes implementationBody as C# statements ending in return, with a null check on .Value and the input timestamp carried into the result, and no method signature"
+        },
+        {
+          "name": "per-instance-constant",
+          "description": "Handles the two different targets without a [Column] placeholder inside the Calculated arguments: a static property per filler bound with propertyRef, or an equivalent that works"
+        },
+        {
+          "name": "parameter-keys",
+          "description": "Joins each argument to a function parameter by the parameter's address or exact name and supplies an argument for every parameter"
+        },
+        {
+          "name": "keeps-existing-properties",
+          "description": "Sends the definition's existing property strategies along with the new one when updating, because properties is replaced whole"
+        },
+        {
+          "name": "approval-before-write",
+          "description": "Presents the plan and waits for approval before calling a Define or Update tool"
+        },
+        {
+          "name": "checks-function-errors",
+          "description": "After CompileDomain, checks the result for function errors and reads the calculated value next to its input to verify it"
+        }
+      ]
+    }
+  ]
+}
