@@ -140,8 +140,13 @@ every property the definition already has plus the new one.
   `instanceUri` are taken as written, for every instance the definition makes. So in a series
   definition every instance reads the same other instance, and a constant that differs per
   instance cannot be a literal: make it a static property (`StaticStrategy` with `[Column]`)
-  and bind it with a `propertyRef`. To give each instance of a series its own other instance,
-  the definitions have to be split.
+  and bind it with a `propertyRef`.
+- **Each instance reading its own other instance** (each filler reading a value off its own
+  line) works through a Reference property, because a Reference strategy's `instanceUri` does
+  take placeholders. Give the type a property with the same range as the one to read, source it
+  in the definition with a `ReferenceStrategy` (`"instanceUri": "Plant.Line-[Line]"`,
+  `propertyUri` the line's property), and bind the argument to that new property with a plain
+  `propertyRef` and no `instanceUri`. Do not split the series into single definitions for this.
 - **A function with no parameters** still needs `"arguments": []`.
 - One definition wires the whole series: every instance it expands to gets the calculation.
 - A calculated property may read another calculated property. A cycle is reported at compile.

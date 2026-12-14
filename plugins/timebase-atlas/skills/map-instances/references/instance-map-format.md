@@ -206,6 +206,8 @@ takes `"arguments": []`. Each entry of `arguments`:
 `[Column]` placeholders are not filled in inside `arguments`: a literal `value` and an
 `instanceUri` are taken as written for every instance the definition makes. For a constant that
 differs per instance, give the instance a static property and bind it with a `propertyRef`.
+For an input from a different other instance per row, give the instance a property sourced by a
+`ReferenceStrategy` with a templated `instanceUri`, and bind the argument to that property.
 
 `order` is not needed. A `parameter` that matches none of the function's parameters is not an
 error: that input reads as zero or empty (rule `I-B22`, a warning). The `calculate-properties`

@@ -192,6 +192,20 @@ An entry under a property's full address in a definition's `properties`:
 For a function in a library, both `functionUri` and each `parameter` address carry the
 **library's** name, not the domain's.
 
+### A different input per instance of a series
+
+Placeholders are not filled in inside `arguments`, so put the per-instance part on the instance
+as a property and bind the argument to that property with a `propertyRef` and no `instanceUri`.
+
+| You want | The property on the instance |
+|---|---|
+| A constant that differs per instance (a target, a limit) | A scalar property with `{ "type": "StaticStrategy", "value": "[Target]" }` |
+| Each instance to read its own other instance (each filler its own line's speed) | A property with the same range as the one being read, with `{ "type": "ReferenceStrategy", "instanceUri": "Plant.Line-[Line]", "propertyUri": "urn:atlas:ontology:packaging-plant:LineSpeed" }` |
+
+A Reference strategy's `instanceUri` does take placeholders, and a calculation can read a
+property sourced that way. The Reference property's range must match the property it reads, so
+for a `TVQ` it is ranged at `TVQ` with the same pin.
+
 ## 8. Class-level defaults
 
 A property can declare a default strategy in the ontology (`defaultConfig` on
