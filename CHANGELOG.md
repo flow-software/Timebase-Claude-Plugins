@@ -2,6 +2,12 @@
 
 ## timebase-historian
 
+### 0.2.2 (preview)
+
+- US English throughout. No change in behavior.
+- `find-tags` points to the `timebase-atlas` plugin's `bind-historian-tags` skill for putting
+  tags on Atlas instances.
+
 ### 0.2.1 (preview)
 
 - `tag-naming` reads and checks ISA-5.1 tags in more depth: prefixes and suffixes, parsing by
@@ -37,6 +43,30 @@ First version.
 
 ## timebase-atlas
 
+### 0.2.0 (preview)
+
+- New skill `calculate-properties`: write a function with a C# body, wire it to a property with
+  a Calculated strategy, compile and check the result. Covers `TVQ` inputs and outputs, per
+  instance constants, anchored functions, changing and removing functions, and what to check
+  when a calculated property reads blank or zero.
+- New skill `bind-historian-tags`: find Historian tags, match them to instances and properties,
+  build one binding path per series, check ranges and pins, and verify the values against the
+  Historian.
+- New agent `reviewer`: checks a plan against what exists before a change, checks a build
+  against its plan afterward, or audits an existing domain. It reports and changes nothing.
+- `architect`, the plan format and `builder` now plan and build functions and the properties
+  that hold their results. `domain-analyst` and the interview collect calculated values.
+- `query-atlas` reference: the complete list of built-in functions, the supported operators and
+  predicates, list comprehensions, querying types with `IS TYPE`, proxy nodes and
+  `FollowProxyNode` for relationships that end in another domain, integer division, case
+  sensitive text matching, the default lookback of an `UNWIND` without a window, and the need
+  to put the declaring type on the node when reading history.
+- `map-instances` reference: relationship ends and Reference strategies in another domain
+  (`sourceDomain`, `targetDomain`, `sourceBranch`, `targetBranch`, `domain`, `branch`), and how
+  Calculated arguments are joined to function parameters.
+- US English throughout. The `build-domain` rules reference is renamed to
+  `references/modeling-rules.md`.
+
 ### 0.1.0 (preview)
 
 First version.
@@ -50,4 +80,5 @@ First version.
 
 | Plugin | Atlas and Pulse |
 |---|---|
+| 0.2.0 | As 0.1.0. Relationships to another domain need an Atlas release that has them |
 | 0.1.0 | 2.0.2 or later for the bundled connection. On 2.0.0 and 2.0.1 the skills and agents work over a connection you add by hand; see the plugin README |

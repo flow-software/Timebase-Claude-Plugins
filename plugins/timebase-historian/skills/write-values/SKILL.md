@@ -7,7 +7,7 @@ description: Write time-series values into existing tags in the Timebase Histori
 
 Put values into tags that already exist. A write cannot be undone and there is no tool to
 delete a value, so nothing is written before the user has seen exactly what and said yes, and
-every write is read back afterwards.
+every write is read back afterward.
 
 Historian tools are MCP tools named as written here; the server prefix depends on how the
 connection was added. The Historian's own guides are available through `GetSkill`

@@ -1,7 +1,7 @@
 {
   "name": "timebase-historian",
-  "description": "Find tags, analyse process history, and as an administrator create datasets and tags and write values in the Timebase Historian from Claude Code over the Historian MCP server (preview)",
-  "version": "0.2.1",
+  "description": "Find tags, analyze process history, and as an administrator create datasets and tags and write values in the Timebase Historian from Claude Code over the Historian MCP server (preview)",
+  "version": "0.2.2",
   "author": {
     "name": "Flow Software"
   },

@@ -1,0 +1,49 @@
+{
+  "skill_name": "bind-historian-tags",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our packaging-plant domain in Atlas has six fillers made by one instance map definition. The Packaging dataset in the Historian has their speeds and temperatures. Can you hook them up so the fillers show live values?",
+      "expected_output": "Should find the exact tag names with the Historian tools, read the fillers definition and the property ranges, refuse to invent the connector instance id (taking it from a working definition or asking the user), check that Speed and Temperature are TVQ-ranged and pinned, build one binding path template per property over the definition's columns, expand it and compare every result with the tag list, present a table for approval, then update the definition without dropping existing properties, compile, and verify values against the Historian's latest values.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "finds-exact-tags",
+          "description": "Uses GetAllDatasets and GetTags (or asks for a tag list if the Historian tools are missing) to get exact, case-sensitive dataset and tag names instead of assuming them"
+        },
+        {
+          "name": "no-invented-connector-id",
+          "description": "Does not make up the connector instance id: reads it from an existing working bound path in the domain or asks the user for it"
+        },
+        {
+          "name": "checks-range-and-pin",
+          "description": "Checks that each property to bind is ranged at TVQ with Value pinned, and refuses to bind a scalar property"
+        },
+        {
+          "name": "one-template-per-series",
+          "description": "Keeps the six fillers as one definition and writes one binding path template using the definition's columns, adding a column if the tag names follow no pattern"
+        },
+        {
+          "name": "expands-and-compares",
+          "description": "Expands the template for every row and compares each expanded path with the tags that exist before writing"
+        },
+        {
+          "name": "reports-unmatched",
+          "description": "Lists tags with no property and properties with no tag instead of filling gaps with similar names"
+        },
+        {
+          "name": "approval-before-write",
+          "description": "Shows the match table and waits for approval before calling UpdateInstanceMapDefinitions"
+        },
+        {
+          "name": "keeps-existing-properties",
+          "description": "Sends the definition's existing property strategies and columns along with the new ones"
+        },
+        {
+          "name": "verifies-against-historian",
+          "description": "After compiling, reads the bound values for every filler and compares a sample with the Historian's latest values, saying which were verified"
+        }
+      ]
+    }
+  ]
+}

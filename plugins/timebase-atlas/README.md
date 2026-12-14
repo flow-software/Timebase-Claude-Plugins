@@ -1,8 +1,8 @@
 # timebase-atlas (preview)
 
 Skills and agents that let Claude Code work with Timebase Atlas over the Atlas MCP server:
-connect, build a domain, build a shared library, populate instances, query with Cypher, and
-explain an existing model.
+connect, build a domain, build a shared library, populate instances, bind them to Historian
+tags, add calculated properties, query with Cypher, and explain or review an existing model.
 
 It bundles the Atlas
 connection: you enter your Atlas address, sign in to Pulse in the browser, and have the tools.
@@ -69,6 +69,8 @@ Do not paste a client secret or token into a chat, a file or a commit.
 | `/timebase-atlas:build-domain` | Take a domain from interview to an approved plan, a built ontology and a compiled model |
 | `/timebase-atlas:build-library` | Create or extend a shared library, with dependencies and layering |
 | `/timebase-atlas:map-instances` | Author instance maps: series of instances, relationships between them, static values and live bindings |
+| `/timebase-atlas:bind-historian-tags` | Bind properties to Timebase Historian tags: find the tags, build the binding paths for a whole series, check ranges and pins, verify that values arrive |
+| `/timebase-atlas:calculate-properties` | Add calculated properties: write a function with a C# body, wire it to a property, compile and check the result |
 | `/timebase-atlas:query-atlas` | Answer questions with Cypher: structure, impact traces, live values, history |
 | `/timebase-atlas:explain-model` | Explain or review an existing domain or library in plain language |
 
@@ -81,8 +83,10 @@ Claude also loads a skill by itself when a request matches it.
 | `domain-analyst` | Digests descriptions, documents and tag lists into a structured domain summary with open questions | No |
 | `architect` | Inspects existing domains and libraries and produces a dependency-ordered plan | No |
 | `builder` | Executes an approved plan with the write tools and verifies the result | Yes (administrator sign-in) |
+| `reviewer` | Checks a plan against what exists before a change, checks the build against the plan after it, or audits an existing domain. Reports findings and fixes nothing | No |
 
-`build-domain` and `build-library` use these agents. The conversation with you, and every
+`build-domain` and `build-library` use these agents, and `explain-model` uses `reviewer` for a
+full audit. The conversation with you, and every
 approval, stays in the main session; nothing is written before you approve a plan.
 
 ## Names, and what Atlas itself ships
@@ -90,8 +94,8 @@ approval, stays in the main session; nothing is written before you approve a pla
 Atlas has its own assistant, with its own agents and skills, which it also lists over MCP
 (`ListAgents`, `ListSkills`).
 
-- **Same job, same name.** `architect` and `builder` do the job of the Atlas agents of those
-  names. Each reads Atlas's own instructions for that agent first (`GetAgent`) and follows them
+- **Same job, same name.** `architect`, `builder` and `reviewer` do the job of the Atlas agents
+  of those names. Each reads Atlas's own instructions for that agent first (`GetAgent`) and follows them
   where they differ from the copy bundled here, so the guidance matches the Atlas release you
   are connected to. `map-instances` and `query-atlas` do the same with Atlas's `mapper` and
   `investigator` when something behaves unexpectedly.
@@ -101,7 +105,8 @@ Atlas has its own assistant, with its own agents and skills, which it also lists
 - `domain-analyst` has no counterpart in Atlas.
 
 The bundled guidance was written from the Atlas agents, skills and documentation as of 2.0.1,
-and can drift from the product. When a tool description or Atlas's own agent instructions
+with relationships to other domains taken from the development line after it, and can drift from
+the product. When a tool description or Atlas's own agent instructions
 disagree with a skill here, they are right.
 
 ## How it works with your Atlas
@@ -134,6 +139,13 @@ disagree with a skill here, they are right.
 - **TLS has been confirmed on Windows only**, with the native Claude Code and the Pulse root CA
   in the user's trusted root store, and from the same machine as Atlas and Pulse. A second
   machine, macOS and Linux are not yet tested.
+- **Relationships to another domain need a newer Atlas.** The cross-domain fields and the
+  `FollowProxyNode` tool are described as they are on the Atlas development line after 2.0.1.
+  The skills check that the connected Atlas offers them before using them. They have not been
+  tried through this plugin against a released build.
+- **`bind-historian-tags` cannot look up a connector's id.** No MCP tool lists the connectors,
+  so the id comes from an existing bound property or from you. To find and check tag names it
+  uses the Historian tools, from the `timebase-historian` plugin or your own connection.
 - **Shipped example libraries cannot be installed over MCP.** Import `atlas-common`,
   `isa95-equipment` and the others in the Atlas interface first.
 - **One source for the guidance is not there yet.** Reading Atlas's own agent instructions
@@ -141,7 +153,7 @@ disagree with a skill here, they are right.
 
 ## Evals
 
-Each skill has one scenario in `skills/<skill>/evals/evals.json`.
+Each skill has one scenario in `skills/<skill>/evals/evals.json`. The agents have none yet.
 
 ## Feedback
 

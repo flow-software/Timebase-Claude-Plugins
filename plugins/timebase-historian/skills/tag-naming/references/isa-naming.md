@@ -91,7 +91,7 @@ function modifiers that later editions added. The current edition is ANSI/ISA-5.
 | N | User's choice | |
 | O | User's choice | |
 | P | Pressure, vacuum | |
-| Q | Quantity | Integrate, totalise |
+| Q | Quantity | Integrate, totalize |
 | R | Radiation | |
 | S | Speed, frequency | Safety |
 | T | Temperature | |
@@ -144,7 +144,7 @@ C, D, G, M, N or O, find out what the site means from the tag's description and 
 | `ZSH-001` | Z, S, H | Position switch, high |
 | `FIC-101` | F, I, C | Flow indicating controller |
 | `PDT-210` | P, D, T | Pressure differential transmitter |
-| `FQI-120` | F, Q, I | Flow totaliser, indicating |
+| `FQI-120` | F, Q, I | Flow totalizer, indicating |
 | `LAH-301` | L, A, H | Level alarm, high |
 | `LSLL-301` | L, S, L, L | Level switch, low-low |
 | `TE-205` | T, E | Temperature element (the sensor itself) |
@@ -157,7 +157,7 @@ C, D, G, M, N or O, find out what the site means from the tag's description and 
 | `TG-205` | T, G | Temperature gauge, read locally only |
 | `HIC-110` | H, I, C | Hand indicating controller: a manual loading station |
 | `PK-210` | P, K | Pressure rate of change |
-| `AI-150` | A, I | Analyser indicator |
+| `AI-150` | A, I | Analyzer indicator |
 | `VI-160` | V, I | Vibration indicator |
 | `YS-170` | Y, S | Event, state or presence switch |
 
@@ -269,8 +269,8 @@ Say so when one of these affects an answer. Do not settle it silently.
 
 | Item | The disagreement |
 |---|---|
-| Which column a meaning sits in | Published tables place some meanings in different columns: `J` scan, `K` control station, `Q` integrate or totalise, and the `X`, `Y` and `Z` axes appear as a variable modifier in some and as a readout or output function in others. The tags read the same either way (`PJ` pressure scan, `HIK` hand indicating control station, `FQI` flow totaliser indicating), so decode the whole tag and do not argue from the column |
-| `FQ` | Read as flow with a totalise modifier, or as flow plus a totalise function. Either way it is a flow total |
+| Which column a meaning sits in | Published tables place some meanings in different columns: `J` scan, `K` control station, `Q` integrate or totalize, and the `X`, `Y` and `Z` axes appear as a variable modifier in some and as a readout or output function in others. The tags read the same either way (`PJ` pressure scan, `HIK` hand indicating control station, `FQI` flow totalizer indicating), so decode the whole tag and do not argue from the column |
+| `FQ` | Read as flow with a totalize modifier, or as flow plus a totalize function. Either way it is a flow total |
 | `PS`, `TS`, `FS` | Sometimes glossed as pressure, temperature or flow safety. Read here as a switch, like `LS`, with safety kept for protective elements and valves (`PSE`, `PSV`) |
 | `X` as a first letter | Unclassified in older editions, on/off in later ones and in common use |
 | Editions | This summary was checked against a transcription of the 1984 (R1992) edition and a summary of the 2024 edition. The site's own copy of the standard, and its own tagging standard, decide |
@@ -318,7 +318,7 @@ Points to settle with the user:
   process plants. Plain meanings are easier for people who do not read P&IDs, and suit packaging
   and discrete lines. Some sites use the code in the name and the meaning in the description.
 - **Separator.** A dot between levels, a hyphen inside an instrument tag (`FIC-101`).
-- **Capitalisation and padding.** Pick one and keep it: `Line1` or `LINE01`, `FIC-101` or
+- **Capitalization and padding.** Pick one and keep it: `Line1` or `LINE01`, `FIC-101` or
   `FIC-0101`. Padded numbers sort correctly in a list.
 - **Loop numbering.** If the names use instrument codes, agree the numbering method from
   section 2 (parallel, serial or both), what the leading digits mean, and leave gaps for

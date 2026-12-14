@@ -11,7 +11,7 @@ instance maps (the A-Box). The common mistake is a type per individual thing or 
 
 ## Domain, library, branch, world
 
-- A **domain** is one modelled world: its own types plus all of its instances.
+- A **domain** is one modeled world: its own types plus all of its instances.
 - A **library** is shared vocabulary: types only, imported by any number of domains.
 - A **branch** is a line of work in the Git repository Atlas stores models in. Each branch has
   its own content and its own compiled model.
@@ -65,14 +65,14 @@ and it does not reject unknown keys.
 ## Relationships
 
 A relationship is a typed, directed connection between two types, and it is a type in its own
-right: it can have a base, carry properties of its own, and be specialised.
+right: it can have a base, carry properties of its own, and be specialized.
 
 - **Containment** relationships (derived from the containment root) build the tree seen in the
   interface. Only "sits inside" belongs here.
 - **Other** relationships (flow, monitoring, control, assignment) derive from the general
   relationship root.
-- A relationship can **specialise** another and narrow its ends (`siteContains` narrows a general
-  containment to Site and Area). A query on the general one still finds the specialised ones.
+- A relationship can **specialize** another and narrow its ends (`siteContains` narrows a general
+  containment to Site and Area). A query on the general one still finds the specialized ones.
 - **Edge properties** hold facts about the pairing (a technician is certified on this machine).
 - An **inverse name** gives the reverse direction a real name (`contains` and `containedBy`).
 

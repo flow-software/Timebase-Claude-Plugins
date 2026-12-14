@@ -6,7 +6,7 @@
 # Domain Summary: {domain-name}
 
 ## Overview
-{one to three sentences on what is being modelled}
+{one to three sentences on what is being modeled}
 
 ## Entity types (master data)
 ### {TypeName} {derived from BaseType, if any}
@@ -21,6 +21,9 @@
 
 ## Library reuse candidates
 - {library or library type, and why}
+
+## Calculated values
+- {EntityType}.{Name}: {the formula in words, its inputs, its constants, what it is when an input is missing}
 
 ## Instance patterns
 - {EntityType}: {count}, named {pattern}, under {parent}; data source {connector or static}
@@ -66,11 +69,24 @@ Branch: {branch}
 | Pump, Tank | Running | atlas-common:TVQ | type: Pump Value=xsd:boolean, Tank Value=xsd:double | Running state or duty |
 | Pump | Alarms | Alarm | - | This pump's alarm history |
 
-## 5. Relationships (a parent before the relationships that specialise it)
+## 5. Relationships (a parent before the relationships that specialize it)
 | Name | Source | Target | Base type | Edge properties | Inverse name | Description |
 |------|--------|--------|-----------|-----------------|--------------|-------------|
 | contains | Area | Equipment | contains | - | containedBy | An area is made up of equipment |
 | operates | Technician | Machine | relates | IsCertified | operatedBy | A technician qualified to run a machine |
+
+## 6. Functions
+| Name | Parameters (name: type) | Output (name: type) | Anchor | Description |
+|------|-------------------------|---------------------|--------|-------------|
+| DeviationFromSetpoint | reading: urn:atlas:ontology:atlas-common:TVQ; setpoint: xsd:double | deviation: urn:atlas:ontology:atlas-common:TVQ | - | Reading minus setpoint, percent of setpoint |
+
+The C# body of each new function follows in a code block under its name. "None" when the plan
+has no functions.
+
+## 7. Calculated properties (applied with the instance maps)
+| Type | Result property | Function | Arguments (parameter = property, or literal) |
+|------|-----------------|----------|-----------------------------------------------|
+| Filler | FillWeightDeviation | DeviationFromSetpoint | reading = FillWeight; setpoint = TargetWeight |
 
 ## Conflicts with existing state (Enrich mode)
 | Proposed | Existing | Kind | Recommendation |

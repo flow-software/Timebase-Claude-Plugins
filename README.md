@@ -5,8 +5,8 @@ Plugins that connect [Claude Code](https://claude.com/claude-code) to the
 
 | Plugin | What it does | Needs |
 |---|---|---|
-| [`timebase-atlas`](plugins/timebase-atlas/README.md) | Connects Claude Code to Timebase Atlas over MCP, with skills and agents to build a domain, build a shared library, populate instances, query with Cypher and explain a model | Atlas and Pulse 2.0.2 or later |
-| [`timebase-historian`](plugins/timebase-historian/README.md) | Connects Claude Code to the Timebase Historian over MCP, with skills to find tags and analyse process history and, for a Pulse administrator, to create datasets and tags and write values | Historian and Pulse 2.0.2 or later |
+| [`timebase-atlas`](plugins/timebase-atlas/README.md) | Connects Claude Code to Timebase Atlas over MCP, with skills and agents to build a domain, build a shared library, populate instances, bind them to Historian tags, add calculated properties, query with Cypher, and explain or review a model | Atlas and Pulse 2.0.2 or later |
+| [`timebase-historian`](plugins/timebase-historian/README.md) | Connects Claude Code to the Timebase Historian over MCP, with skills to find tags and analyze process history and, for a Pulse administrator, to create datasets and tags and write values | Historian and Pulse 2.0.2 or later |
 
 These are previews. Each plugin's own README lists what has and has not been tested.
 
@@ -33,7 +33,7 @@ in the Timebase documentation.
 
 ## Rolling it out to a team
 
-An organisation can register this marketplace and switch the plugin on for everyone through
+An organization can register this marketplace and switch the plugin on for everyone through
 Claude Code's managed settings:
 
 ```json
@@ -76,6 +76,6 @@ person who signed in.
 
 Open an issue in this repository.
 
-## Licence
+## License
 
 [MIT](LICENSE)

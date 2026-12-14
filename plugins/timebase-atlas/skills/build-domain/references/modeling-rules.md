@@ -1,4 +1,4 @@
-# Atlas modelling rules
+# Atlas modeling rules
 
 These hold for a domain ontology and a shared library alike. The same rules are built into the
 `architect` agent; this file is the reference for the main session when reviewing a plan
@@ -134,13 +134,13 @@ its own base.
 |---|---|
 | `contains` | Hierarchical containment only: the target sits inside the source's tree |
 | `relates` (default) | Everything else: flow, monitoring, control, assignment, association |
-| any existing relationship | Specialising that relationship |
+| any existing relationship | Specializing that relationship |
 
 Containment is load-bearing. It drives the hierarchy views and instance-tree nesting. The test:
 if the target would sensibly appear nested under the source in a tree, it is containment. A pump
 feeding a header, a sensor monitoring a vessel and a technician operating a machine are not.
 
-**Specialising.** Naming an existing relationship in `baseType` derives from it. The child may
+**Specializing.** Naming an existing relationship in `baseType` derives from it. The child may
 narrow its source and target only to subtypes of the parent's; widening is rejected (rule
 `O-B10`). A child that declares no endpoints or edge properties inherits the parent's. Prefer
 narrowing an existing library relationship over declaring a parallel one: a query against the
@@ -188,7 +188,7 @@ Relationship names:
   the endpoints in the name (`AreaContainsEquipment` is wrong): the relationship already declares
   them, and the name breaks as soon as an end becomes a union.
 - Add a noun only to tell two relations apart: `madeUpOfEquipment`, `assignedAsset`.
-- The exception: a specialisation with one fixed source is named for that source, as the levels
+- The exception: a specialization with one fixed source is named for that source, as the levels
   of a containment hierarchy are - `siteContains`, `areaContains`. The target is still not named.
 
 Full addresses have the form `urn:atlas:ontology:{domain-or-library}:{LocalName}`. Atlas

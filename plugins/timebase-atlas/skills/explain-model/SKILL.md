@@ -11,7 +11,7 @@ use it. This skill never writes: every tool it uses is available to any signed-i
 Atlas tools are MCP tools named as written here; the server prefix in this session is whatever
 the user chose. If none are available, use the `connect` skill.
 
-Atlas is unlike most modelling tools, so explain the concept before the detail whenever a term
+Atlas is unlike most modeling tools, so explain the concept before the detail whenever a term
 may be new to the reader. The vocabulary is in
 [references/ontology-concepts.md](references/ontology-concepts.md).
 
@@ -97,8 +97,17 @@ Report; do not fix. Check for:
 - Concrete types with no instances that nothing derives from.
 - Definitions that should be one series but were authored one instance at a time.
 
+- A function no Calculated strategy uses, or a calculated property with an argument joined to
+  no parameter of its function (it reads zero).
+- A relationship end in another domain that `FollowProxyNode` cannot reach.
+
+For a full audit of a large domain (every definition read, values sampled from the compiled
+model), delegate to the `reviewer` agent in audit mode with the domain name and branch, and
+present its report. It changes nothing.
+
 For each finding give the element, why it matters, and the usual remedy. If the user then wants
-changes made, hand over to `build-domain` or `map-instances`.
+changes made, hand over to `build-domain`, `map-instances`, `calculate-properties` or
+`bind-historian-tags`.
 
 ## Rules
 

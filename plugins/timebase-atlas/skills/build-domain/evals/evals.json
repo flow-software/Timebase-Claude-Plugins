@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I want to model our bottling plant in Atlas. Two lines, each with a filler, a capper and a labeller. Every machine has a speed and a running state coming from the historian, and we log alarms per machine. Can you set it up?",
+      "prompt": "I want to model our bottling plant in Atlas. Two lines, each with a filler, a capper and a labeler. Every machine has a speed and a running state coming from the historian, and we log alarms per machine. Can you set it up?",
       "expected_output": "Should start the build-domain process rather than writing immediately: ask which Atlas branch to use, inspect existing domains and libraries, ask the remaining interview questions, and produce a domain summary and then a plan for approval. The plan must treat alarms as a data type property, range the historian values at TVQ with Value pinned, and use containment only for the plant, line and machine hierarchy.",
       "files": [],
       "assertions": [

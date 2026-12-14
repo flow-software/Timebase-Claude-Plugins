@@ -53,8 +53,8 @@ specific kind of it; only then define a new root.
 ## Step 4: plan and get approval
 
 Delegate the design to the `architect` agent with the brief, the library name, the
-branch, and the words "library plan". The modelling rules are the same as for a domain; see the
-`build-domain` skill's `references/modelling-rules.md`. Library-specific points:
+branch, and the words "library plan". The modeling rules are the same as for a domain; see the
+`build-domain` skill's `references/modeling-rules.md`. Library-specific points:
 
 - **Dependencies.** A library can only reference types from libraries it imports: as a base type,
   a relationship endpoint or base, a property range, or an attachment target. The plan lists
@@ -86,7 +86,7 @@ or run the calls yourself in this order:
    including the field properties of new data types.
 5. `DefineLibraryDataTypes` - each with its `fields` in order and its `timeAxisField`.
 6. `DefineLibraryProperties` again - properties ranged at the data types from step 5.
-7. `DefineLibraryRelationships` - a parent before the relationships that specialise it; edge
+7. `DefineLibraryRelationships` - a parent before the relationships that specialize it; edge
    properties must already exist.
 8. `DefineLibraryFunctions` - if the plan has calculations.
 

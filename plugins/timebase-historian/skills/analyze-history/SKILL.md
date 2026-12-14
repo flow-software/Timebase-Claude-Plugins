@@ -1,9 +1,9 @@
 ---
 name: analyze-history
-description: Read and analyse process history from the Timebase Historian - trends, averages, minimum and maximum, totals of running or stopped time, when something changed, comparisons between tags or periods, gaps and bad-quality data. Use when the user asks what a tag did over a period, how long a machine ran or was down, when a value crossed a limit, how two measurements compare, or wants history summarised, charted or exported.
+description: Read and analyze process history from the Timebase Historian - trends, averages, minimum and maximum, totals of running or stopped time, when something changed, comparisons between tags or periods, gaps and bad-quality data. Use when the user asks what a tag did over a period, how long a machine ran or was down, when a value crossed a limit, how two measurements compare, or wants history summarized, charted or exported.
 ---
 
-# Analyse history from the Historian
+# Analyze history from the Historian
 
 Read stored values with `GetDataForMultipleTags` and work the answer out from them. The
 Historian returns points and does no calculation, so the arithmetic is yours, and so is saying
