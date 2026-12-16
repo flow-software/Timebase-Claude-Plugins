@@ -2,6 +2,10 @@
 
 ## timebase-historian
 
+### 0.2.3 (preview)
+
+- Adds the Timebase icon for the plugin's directory listing. No change in behavior.
+
 ### 0.2.2 (preview)
 
 - US English throughout. No change in behavior.
@@ -42,6 +46,10 @@ First version.
 | 0.1.0 | 2.0.2 or later |
 
 ## timebase-atlas
+
+### 0.2.1 (preview)
+
+- Adds the Timebase icon for the plugin's directory listing. No change in behavior.
 
 ### 0.2.0 (preview)
 
