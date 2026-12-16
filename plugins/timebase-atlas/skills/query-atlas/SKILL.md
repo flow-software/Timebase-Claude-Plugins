@@ -29,7 +29,7 @@ call `GetAgent` with the name `investigator` and follow it over the bundled refe
 
 1. **Domain.** `ListDomains` if the user did not name one.
 2. **Branch.** A call without `branch` reads the repository's checked-out branch. If the user is
-   working on another branch, pass it on every call. Each branch has its own compiled model.
+   working on another branch, include it on every call. Each branch has its own compiled model.
    `GetWorldStatus` returns the name of the branch it read in its `branch` field.
 3. **Compiled?** A query against an uncompiled domain reports that it has not been compiled.
    Check with `GetWorldStatus` (any signed-in user from Atlas 2.0.2; administrators only before
@@ -149,7 +149,7 @@ A raw signal can be tens of thousands of points a day. Decide the shape before r
 | A null column | Wrong property name, or `.name` instead of `.Label` | `keys(n)` |
 | A value that is a date or a huge number | A scalar property bound to a timestamp-value-quality source | A modeling fault: the property must range at `TVQ`. Report it; do not paper over it |
 | Null value, quality 0 | No sample yet, source offline, or a binding path that matches nothing | Tell the user; `GetInstanceMapDefinition` shows the binding path the definition uses |
-| A type added recently is missing | Not compiled since the change, or the change is on another branch | Recompile; pass `branch` |
+| A type added recently is missing | Not compiled since the change, or the change is on another branch | Recompile; include `branch` |
 | A ratio or percentage that is `0` on every row | Integer division | Multiply by `100.0` before dividing |
 | One row per instance from a windowed `UNWIND` | The node carries no type, or a type that does not declare the property | Put the declaring type on the node |
 | A related row with a null `.Label` and null values | The far end is in another domain (a proxy node) | `RETURN p.isProxy, p.proxyDomain, p.proxyRef`, then `FollowProxyNode` |

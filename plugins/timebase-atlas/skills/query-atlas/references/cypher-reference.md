@@ -78,7 +78,7 @@ Each of these returns a normal result. Know them before trusting an answer.
 | `n.Prop IS NOT NULL` to find instances that have data | Not a reliable "has data" test on a bound property | Read `n.Prop.Quality` and `n.Prop.Timestamp` |
 | `collect(DISTINCT x)` | The full list, duplicates kept | Deduplicate the list yourself after it returns, or use `count(DISTINCT x)` when only the number matters |
 | `... UNION ... ORDER BY x` | Each branch sorted, then stacked | Sort in the consumer |
-| `WHERE n.Label =~ 'P-[0-9]+'` | Matches anywhere in the value | Anchor with `^` and `$` |
+| `WHERE n.Label =~ 'P-[0-9]+'` | Matches anywhere in the value | Anchor with `^` at the start and a dollar sign at the end |
 | `valueAt(n.Temp, <time>)` | The current value | `UNWIND` the property with a window |
 | `OPTIONAL MATCH ... WHERE x IS NULL` to find unmatched rows | Not a supported form | Return the `OPTIONAL MATCH` rows and pick the empty ones yourself |
 | `WHERE n IS TYPE OR ...` | Always false: `IS TYPE` works only at the top level or under `AND` | See section 11 |
