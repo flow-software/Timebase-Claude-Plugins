@@ -151,10 +151,27 @@ disagree with a skill here, they are right.
 - **One source for the guidance is not there yet.** Reading Atlas's own agent instructions
   first narrows the gap, but the bundled references are still a second copy.
 
+## Where your data goes
+
+- **The plugin talks only to your own servers.** It connects Claude Code directly to the
+  Atlas address you enter, and to your site's Pulse for the sign-in. It contacts no other
+  service, and nothing is sent to Flow Software.
+- **No telemetry, hooks or scripts.** The plugin is instructions, agents and one MCP
+  connection. It stores nothing itself. Claude Code keeps the address and your sign-in.
+- **What Claude reads becomes part of your conversation.** That covers the models, instances,
+  live values and history read through Atlas, including any names or other personal details your
+  site keeps there.
+  It is processed like the rest of the conversation, under the terms of your own Claude plan or
+  provider.
+- **Anthropic counts use of plugins installed from its directory.** It shows the publisher
+  figures such as installs, versions, how often each skill and MCP server runs, and error rates.
+
+Flow Software's privacy policy: https://flow-software.com/privacy
+
 ## Evals
 
 Each skill has one scenario in `skills/<skill>/evals/evals.json`. The agents have none yet.
 
 ## Feedback
 
-Open an issue in this repository.
+Open an issue in this repository: https://github.com/flow-software/Timebase-Claude-Plugins/issues
