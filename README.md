@@ -80,6 +80,6 @@ Open an issue in this repository.
 
 [MIT](LICENSE)
 
-The Timebase name and logo, including the `logo.png` files in this repository, are trademarks of
+The Timebase name and logo, including the `icon.png` files in this repository, are trademarks of
 Flow Software. The MIT license covers the code and documentation here. It does not grant
 permission to use the name or the logo.
