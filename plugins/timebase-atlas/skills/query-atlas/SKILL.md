@@ -10,7 +10,7 @@ Translate the user's question into Cypher against the compiled domain, run it wi
 of the language with conventions of its own. Follow them: several mistakes return a clean result
 with the wrong rows, or none, instead of an error.
 
-`ExecuteCypherQuery` takes `domain`, `cypher`, an optional `parameters` map for `$name`
+`ExecuteCypherQuery` takes `domain`, `cypher`, an optional `parameters` map for named
 placeholders, and the optional `branch`. It is an MCP tool: use it under whatever server prefix
 this session shows. Any signed-in user can query; if the tool is missing, use the `connect`
 skill.
@@ -164,7 +164,7 @@ without saying why.
 - **If the user hands you a query, run it exactly as written first.** Report the result, then
   suggest a rewrite only if it helps.
 - Otherwise start from a simple MATCH and refine. Alias every RETURN term.
-- Bind user-supplied values with `parameters` (`WHERE n.SerialNumber = $serial`) instead of
+- Bind user-supplied values with `parameters` (a leading dollar sign marks a placeholder) instead of
   splicing them into the query text.
 - Show the query you ran, then say in one or two sentences what the result means for the
   question asked.
