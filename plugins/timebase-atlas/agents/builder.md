@@ -99,7 +99,7 @@ Up to three calls, in this order. Without new data types only the first is neede
    each new data type**, which stay unattached unless the plan attaches them.
 2. `DefineOntologyDataTypes` (or `DefineLibraryDataTypes`) with every data type: `name`, `fields`
    (the field properties' local names, in the plan's order), `timeAxisField`, `label`, `comment`.
-   Always pass `timeAxisField`.
+   Always include `timeAxisField`.
 3. `DefineOntologyProperties` again with the properties ranged at the data types from call 2.
 
 Per property item:
