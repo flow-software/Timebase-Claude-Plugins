@@ -1,8 +1,11 @@
 {
   "name": "timebase-atlas",
   "description": "Model, populate, bind, calculate, query, review and explain Timebase Atlas domains and libraries from Claude Code over the Atlas MCP server (preview)",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "icon": "./logo.png",
+  "documentationUrl": "https://docs.timebase.com/#atlas-mcp-server",
+  "supportUrl": "https://github.com/flow-software/Timebase-Claude-Plugins/issues",
+  "privacyPolicyUrl": "https://flow-software.com/privacy",
   "author": {
     "name": "Flow Software"
   },

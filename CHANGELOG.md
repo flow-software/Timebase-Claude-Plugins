@@ -2,6 +2,11 @@
 
 ## timebase-historian
 
+### 0.2.4 (preview)
+
+- Adds privacy policy, documentation and support links for the plugin's directory listing, and a
+  README section on where your data goes. No change in behavior.
+
 ### 0.2.3 (preview)
 
 - Adds the Timebase icon for the plugin's directory listing. No change in behavior.
@@ -46,6 +51,11 @@ First version.
 | 0.1.0 | 2.0.2 or later |
 
 ## timebase-atlas
+
+### 0.2.2 (preview)
+
+- Adds privacy policy, documentation and support links for the plugin's directory listing, and a
+  README section on where your data goes. No change in behavior.
 
 ### 0.2.1 (preview)
 
