@@ -79,7 +79,7 @@ Each of these returns a normal result. Know them before trusting an answer.
 | `collect(DISTINCT x)` | The full list, duplicates kept | Deduplicate the list yourself after it returns, or use `count(DISTINCT x)` when only the number matters |
 | `... UNION ... ORDER BY x` | Each branch sorted, then stacked | Sort in the consumer |
 | `WHERE n.Label =~ 'P-[0-9]+'` | Matches anywhere in the value | Anchor with `^` and `$` |
-| `valueAt(n.Temp, $ts)` | The current value | `UNWIND` the property with a window |
+| `valueAt(n.Temp, <time>)` | The current value | `UNWIND` the property with a window |
 | `OPTIONAL MATCH ... WHERE x IS NULL` to find unmatched rows | Not a supported form | Return the `OPTIONAL MATCH` rows and pick the empty ones yourself |
 | `WHERE n IS TYPE OR ...` | Always false: `IS TYPE` works only at the top level or under `AND` | See section 11 |
 | A comparison with a null on either side (`<`, `>`, `<=`, `>=`, `=`) | False, never null. Only `null = null` is true | Test `IS NULL` explicitly |
@@ -411,13 +411,13 @@ WHERE a.Label = 'Tank 1' AND b.Label = 'Filler 3'
 RETURN [n IN nodes(p) | n.Label] AS Route, length(p) AS Hops
 ```
 
-Parameterized lookup:
+Parameterized lookup, shown with the value written in:
 
 ```cypher
-MATCH (n:Pump) WHERE n.SerialNumber = $serial RETURN n.Label AS Pump
+MATCH (n:Pump) WHERE n.SerialNumber = 'SN-1234' RETURN n.Label AS Pump
 ```
 
-with `parameters: {"serial": "SN-1234"}`.
+To bind it, use a placeholder (a leading dollar sign, then the name) and send `parameters: {"serial": "SN-1234"}`.
 
 ## 14. Older builds
 

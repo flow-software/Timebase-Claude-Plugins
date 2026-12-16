@@ -149,7 +149,7 @@ Check the schema against the plan. The `List*` tools give names, base types and 
 names, comments and the abstract flag need `GetOntologyNode` and `GetOntologyRelationship`.
 `ListOntologyProperties` also lists a few `urn:atlas:vocab:` properties from `atlas-core`
 (`Source`, `Target`, `body`), so its count is higher than what you created. Ranges read back as
-full addresses (`http://www.w3.org/2001/XMLSchema#string`), and a relationship written with
+full addresses (`string` becomes the W3C `XMLSchema#string`), and a relationship written with
 base `contains` reads back as `ContainsBase`. Then query the compiled model with
 `ExecuteCypherQuery`:
 
