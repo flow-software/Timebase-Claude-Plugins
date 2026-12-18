@@ -9,6 +9,7 @@
   "author": {
     "name": "Flow Software"
   },
+  "homepage": "https://www.flow-software.com/",
   "repository": "https://github.com/flow-software/Timebase-Claude-Plugins",
   "license": "MIT",
   "keywords": ["flow", "timebase", "historian", "time-series", "process-data", "tags", "mcp"],
