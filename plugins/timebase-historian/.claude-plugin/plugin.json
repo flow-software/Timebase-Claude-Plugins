@@ -1,7 +1,8 @@
 {
   "name": "timebase-historian",
-  "description": "Timebase Historian is a time series historian built for easy adoption, fast industrial data ingestion, and millisecond queries",
-  "version": "2.0.2",
+  "displayName": "Timebase Historian",
+  "description": "Timebase Historian is a time series historian for industrial manufacturing data management and DataOps, built for easy adoption, fast industrial data ingestion, and millisecond queries. Run it on-premises or in your own environment.",
+  "version": "2.0.2.1",
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.timebase.com/#historian-mcp-server",
   "supportUrl": "https://github.com/flow-software/Timebase-Claude-Plugins/issues",
@@ -26,7 +27,7 @@
   "agents": [],
   "hooks": {},
   "mcpServers": {
-    "historian": {
+    "Timebase Historian": {
       "type": "http",
       "url": "${user_config.historianUrl}",
       "oauth": {

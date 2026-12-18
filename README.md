@@ -5,10 +5,12 @@ Plugins that connect [Claude Code](https://claude.com/claude-code) to the
 
 | Plugin | What it does | Needs |
 |---|---|---|
-| [`timebase-atlas`](plugins/timebase-atlas/README.md) | Connects Claude Code to Timebase Atlas over MCP, with skills and agents to build a domain, build a shared library, populate instances, bind them to Historian tags, add calculated properties, query with Cypher, and explain or review a model | Atlas and Pulse 2.0.2 or later |
-| [`timebase-historian`](plugins/timebase-historian/README.md) | Connects Claude Code to the Timebase Historian over MCP, with skills to find tags and analyze process history and, for a Pulse administrator, to create datasets and tags and write values | Historian and Pulse 2.0.2 or later |
+| [Timebase Atlas](plugins/timebase-atlas/README.md) (`timebase-atlas`) | Connects Claude Code to Timebase Atlas over MCP, with skills and agents to build a domain, build a shared library, populate instances, bind them to Historian tags, add calculated properties, query with Cypher, and explain or review a model | Atlas and Pulse 2.0.2 or later |
+| [Timebase Historian](plugins/timebase-historian/README.md) (`timebase-historian`) | Connects Claude Code to the Timebase Historian over MCP, with skills to find tags and analyze process history and, for a Pulse administrator, to create datasets and tags and write values | Historian and Pulse 2.0.2 or later |
 
-These are previews. Each plugin's own README lists what has and has not been tested.
+The plugins are called Timebase Atlas and Timebase Historian; `timebase-atlas` and
+`timebase-historian` are the ids the install commands use. Each plugin's own README lists what
+has and has not been tested.
 
 ## Install
 

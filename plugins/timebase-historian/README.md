@@ -1,4 +1,8 @@
-# timebase-historian (preview)
+# Timebase Historian
+
+Timebase Historian is a time series historian for industrial manufacturing data management and
+DataOps, built for easy adoption, fast industrial data ingestion, and millisecond queries. Run it
+on-premises or in your own environment.
 
 Skills that let Claude Code work with the Timebase Historian over the Historian MCP server:
 connect, find datasets and tags, read, summarize and compare process history, and, for a Pulse
@@ -42,7 +46,7 @@ Pulse account: everyone can read, and only an administrator can change anything.
    /plugin install timebase-historian@timebase
    ```
 
-2. Start a new Claude Code session, run `/mcp`, select the Historian entry and choose
+2. Start a new Claude Code session, run `/mcp`, select the Timebase Historian entry and choose
    **Authenticate**. Sign in to Pulse in the browser that opens.
 
 3. Ask Claude "what datasets does the Historian have?". If that works you are connected. If
@@ -87,7 +91,7 @@ Claude also loads a skill by itself when a request matches it.
 - **Your identity.** You sign in as yourself. Every signed-in user can read every dataset.
   Historian logs (`GetLogs`) answer administrators only.
 
-## Known limits of the preview
+## Known limits
 
 - **A stored value cannot be corrected.** A write at a timestamp that already holds a value
   does not replace it. A value of the wrong type is stored as empty. The `write-values` skill

@@ -1,4 +1,8 @@
-# timebase-atlas (preview)
+# Timebase Atlas
+
+Timebase Atlas is the knowledge model for industrial manufacturing data - a DataOps modeling tool
+that turns tags, rows and topics from across your plant into a knowledge graph people and agents
+can actually reason over. Run it on-premises or in your own environment.
 
 Skills and agents that let Claude Code work with Timebase Atlas over the Atlas MCP server:
 connect, build a domain, build a shared library, populate instances, bind them to Historian
@@ -38,7 +42,7 @@ No client secret is involved.
    /plugin install timebase-atlas@timebase
    ```
 
-2. Start a new Claude Code session, run `/mcp`, select the Atlas entry and choose
+2. Start a new Claude Code session, run `/mcp`, select the Timebase Atlas entry and choose
    **Authenticate**. Sign in to Pulse in the browser that opens.
 
 3. Ask Claude to "list the Atlas domains". If that works you are connected. If not, ask Claude
@@ -56,8 +60,11 @@ credential store.
 ```bash
 claude mcp add -s user --transport http \
   --client-id "<client id from Pulse>" --client-secret --callback-port 8765 \
-  atlas https://<atlas-host>:4552/mcp
+  Timebase-Atlas https://<atlas-host>:4552/mcp
 ```
+
+The name can hold only letters, numbers, hyphens and underscores, so the connection is called
+`Timebase-Atlas`, not `Timebase Atlas`.
 
 Do not paste a client secret or token into a chat, a file or a commit.
 
@@ -125,11 +132,11 @@ disagree with a skill here, they are right.
 - **Attribution.** Everything is done in the name of the signed-in user and lands as ordinary
   Atlas commits.
 
-## Known limits of the preview
+## Known limits
 
 - **Other Atlas connections.** If you already added Atlas servers yourself, the same tool
   names exist once per connection. The skills ask which Atlas you mean; the plugin's own
-  connection is listed in `/mcp` as `plugin:timebase-atlas:atlas`.
+  connection is listed in `/mcp` as `plugin:timebase-atlas:Timebase Atlas`.
 - **Port 8765 is fixed** for the bundled connection.
 - **Below 2.0.2** the bundled connection cannot sign in, Atlas does not ask for confirmation on
   its own (do not auto-approve the `Delete*`, `Remove*` and `Unload*` tools), and

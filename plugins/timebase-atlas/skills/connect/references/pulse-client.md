@@ -42,7 +42,7 @@ After `claude mcp add`, the entry in the user's Claude Code configuration looks 
 client secret is not in it; it lives in the credential store.
 
 ```json
-"atlas": {
+"Timebase-Atlas": {
   "type": "http",
   "url": "https://<atlas-host>:4552/mcp",
   "oauth": {
@@ -53,7 +53,7 @@ client secret is not in it; it lives in the credential store.
 ```
 
 The client secret can only be supplied when the server is added. To change it, remove the entry
-(`claude mcp remove atlas`) and add it again.
+(`claude mcp remove Timebase-Atlas`) and add it again.
 
 ## How discovery works
 

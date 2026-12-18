@@ -36,9 +36,9 @@ missing.
 | Read tools only (`ListDomains`, `ExecuteCypherQuery`, `Get*`, `List*`) and no `CreateDomain` or `Define*` | Signed in without the administrator role | "Roles" below |
 | Read and write tools | Fully connected | Step 5 to verify |
 
-The user can run `/mcp` inside Claude Code to see the Atlas entry and its state. This plugin's
-own connection is listed there as `plugin:timebase-atlas:atlas`, and its tools carry the prefix
-`mcp__plugin_timebase-atlas_atlas__`.
+The user can run `/mcp` inside Claude Code to see the Timebase Atlas entry and its state. This
+plugin's own connection is listed there as `plugin:timebase-atlas:Timebase Atlas`, and its tools
+carry the prefix `mcp__plugin_timebase-atlas_Timebase_Atlas__`.
 
 **More than one Atlas connection.** A user may already have Atlas servers they added themselves,
 perhaps for another site. Then the same tool name exists under several prefixes, and each prefix
@@ -82,7 +82,7 @@ in [references/pulse-client.md](references/pulse-client.md).
 
 1. Enter the Atlas address when the plugin asks for it at install, or later under `/plugin`,
    in this plugin's configuration: `https://<atlas-host>:4552/mcp`.
-2. Start a new Claude Code session, run `/mcp`, select the Atlas entry and choose
+2. Start a new Claude Code session, run `/mcp`, select the Timebase Atlas entry and choose
    **Authenticate**. A browser opens on the Pulse sign-in page.
 3. Sign in with their own Pulse account. Pulse returns the browser to `localhost:8765` and
    Claude Code completes the exchange.
@@ -103,10 +103,12 @@ credential store, not in a file.
 ```bash
 claude mcp add -s user --transport http \
   --client-id "<client id from Pulse>" --client-secret --callback-port 8765 \
-  atlas https://<atlas-host>:4552/mcp
+  Timebase-Atlas https://<atlas-host>:4552/mcp
 ```
 
 - `-s user` is Claude Code's configuration scope, not an OAuth scope.
+- The name can hold only letters, numbers, hyphens and underscores, so it is `Timebase-Atlas`
+  and not `Timebase Atlas`.
 - The callback port must equal the port in the client's redirect URI.
 - Do not add an `Authorization` header to the entry. A static header switches the browser
   sign-in off.
