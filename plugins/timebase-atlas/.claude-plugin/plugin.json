@@ -1,6 +1,6 @@
 {
   "name": "timebase-atlas",
-  "description": "Model, populate, bind, calculate, query, review and explain Timebase Atlas domains and libraries from Claude Code over the Atlas MCP server (preview)",
+  "description": "Timebase Atlas is the knowledge model for industrial data - a knowledge graph that turns tags, rows and topics from across your plant into a model people and agents can actually reason over",
   "version": "2.0.2",
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.timebase.com/#atlas-mcp-server",
@@ -18,7 +18,8 @@
     "atlas",
     "ontology",
     "knowledge-graph",
-    "mcp"
+    "mcp",
+    "cypher"
   ],
   "userConfig": {
     "atlasUrl": {
