@@ -1,7 +1,8 @@
 {
   "name": "timebase-atlas",
-  "description": "Timebase Atlas is the knowledge model for industrial data - a knowledge graph that turns tags, rows and topics from across your plant into a model people and agents can actually reason over",
-  "version": "2.0.2",
+  "displayName": "Timebase Atlas",
+  "description": "Timebase Atlas is the knowledge model for industrial manufacturing data - a DataOps modeling tool that turns tags, rows and topics from across your plant into a knowledge graph people and agents can actually reason over. Run it on-premises or in your own environment.",
+  "version": "2.0.2.1",
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.timebase.com/#atlas-mcp-server",
   "supportUrl": "https://github.com/flow-software/Timebase-Claude-Plugins/issues",
@@ -39,7 +40,7 @@
   ],
   "hooks": {},
   "mcpServers": {
-    "atlas": {
+    "Timebase Atlas": {
       "type": "http",
       "url": "${user_config.atlasUrl}",
       "oauth": {

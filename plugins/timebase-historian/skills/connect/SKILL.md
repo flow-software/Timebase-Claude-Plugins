@@ -37,7 +37,7 @@ they are missing.
 | The four tools and `CreateDataset`, `AddTagsToDataset`, `WriteDataToTag` | Connected as an administrator | Step 4 to verify |
 
 The user can run `/mcp` inside Claude Code to see the entry and its state. This plugin's own
-connection is listed there as `plugin:timebase-historian:historian`.
+connection is listed there as `plugin:timebase-historian:Timebase Historian`.
 
 **More than one Historian connection.** A user may already have Historian servers they added
 themselves. Then the same tool name exists under several prefixes, and each prefix may be a
@@ -75,7 +75,7 @@ Historian's own client id in Pulse, `Historian` unless the site changed it.
 
 1. Enter the Historian address when the plugin asks for it at install, or later under
    `/plugin`, in this plugin's configuration: `https://<historian-host>:4512/mcp`.
-2. Start a new Claude Code session, run `/mcp`, select the Historian entry and choose
+2. Start a new Claude Code session, run `/mcp`, select the Timebase Historian entry and choose
    **Authenticate**. A browser opens on the Pulse sign-in page.
 3. Sign in with their own Pulse account.
 

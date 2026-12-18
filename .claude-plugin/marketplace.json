@@ -9,13 +9,15 @@
   "plugins": [
     {
       "name": "timebase-atlas",
+      "displayName": "Timebase Atlas",
       "source": "./plugins/timebase-atlas",
-      "description": "Timebase Atlas over MCP: connect, build domains and libraries, map instances, bind Historian tags, add calculated properties, query with Cypher, review a model (preview)"
+      "description": "Timebase Atlas is the knowledge model for industrial manufacturing data - a DataOps modeling tool that turns tags, rows and topics from across your plant into a knowledge graph people and agents can actually reason over. Run it on-premises or in your own environment."
     },
     {
       "name": "timebase-historian",
+      "displayName": "Timebase Historian",
       "source": "./plugins/timebase-historian",
-      "description": "Timebase Historian over MCP: connect, find tags, read and analyze process history (preview)"
+      "description": "Timebase Historian is a time series historian for industrial manufacturing data management and DataOps, built for easy adoption, fast industrial data ingestion, and millisecond queries. Run it on-premises or in your own environment."
     }
   ]
 }
