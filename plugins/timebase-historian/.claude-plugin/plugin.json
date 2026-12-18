@@ -1,6 +1,6 @@
 {
   "name": "timebase-historian",
-  "description": "Find tags, analyze process history, and as an administrator create datasets and tags and write values in the Timebase Historian from Claude Code over the Historian MCP server (preview)",
+  "description": "Timebase Historian is a time series historian built for easy adoption, fast industrial data ingestion, and millisecond queries",
   "version": "2.0.2",
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.timebase.com/#historian-mcp-server",
