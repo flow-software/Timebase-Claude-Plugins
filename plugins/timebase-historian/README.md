@@ -67,11 +67,62 @@ After seven days without use you are asked to sign in again.
 
 Claude also loads a skill by itself when a request matches it.
 
+## Tools
+
+The plugin adds no tools of its own. It connects Claude Code to the Historian address you enter,
+and its skills call only the Historian tools listed here, each by its own name whatever prefix
+Claude Code gives the connection. The list is complete for Historian 2.0.2: ten tools that read
+and six that change data, each with one job.
+
+The list is fixed in the Historian's code and built once, when the Historian starts. Skills and
+agents your site adds show up in `ListSkills` and `ListAgents` but add no tools. The Historian
+sends the list to Claude Code when the connection starts, and the plugin does not add to it, hide
+any of it or change it.
+
+No tool takes a free-form request, command, query language or code, and no tool runs an agent or
+passes a request to one. Each argument is data to look up or store: a dataset or tag name, a
+number, a time, a log level, a keyword filter, a description or units, or a JSON list or object of
+tags or values.
+
+### Tools that read
+
+Every signed-in user gets these ten.
+
+| Tool | What it does |
+|---|---|
+| `GetAllDatasets` | Lists every dataset with its purge age, purge size, tag count, current size and data age |
+| `GetDatasetByName` | Returns one dataset by its exact name: purge age and size, late-data tolerance and age, tag count, current size and data age |
+| `GetTags` | Lists the tags in a dataset, or only those whose name contains some text, with each tag's data type, description, units, display format, custom fields and last value |
+| `GetDataForMultipleTags` | Reads the stored points (time, value, quality) of one or more tags in one dataset over a time range. Returns at most the first 100 points per tag in a call and says how many were left out. With no start time it returns only the latest point |
+| `GetLogs` | Returns recent log events from the Historian host, for a time window, a minimum level or an instance. Everyone sees it, but it answers administrators only |
+| `GetSkill` | Returns one of the Historian's guides by name: the short guides it ships and any your site has added |
+| `ListSkills` | Lists the Historian's guides, optionally by keyword. No skill in this plugin calls it |
+| `GetAgent` | Returns the definition of one agent, from the Historian's built-in assistant or added by your site: its description, model, tool scope and instructions. It only returns the definition. No skill in this plugin calls it |
+| `ListAgents` | Lists the agents of the Historian's built-in assistant and any your site has added, optionally by keyword. No skill in this plugin calls it |
+| `ListToolProviders` | Lists the tool groups registered in the Historian, with the tools in each, optionally by keyword. The list can include tools of the Historian's own assistant that cannot be called over MCP: listing a tool is not permission to call it. No skill in this plugin calls it |
+
+### Tools that change data
+
+With Pulse sign-in on, which this plugin is built for, only a user signed in with the Pulse
+Administrator role sees these six. Claude Code asks for your yes before each one runs.
+
+| Tool | What it does |
+|---|---|
+| `CreateDataset` | Creates a dataset with a unique name, a purge age in days and a purge size in GB |
+| `UpdateDataset` | Changes an existing dataset's purge age or purge size. Lowering either removes older or larger history for good |
+| `AddTagsToDataset` | Adds one or more new tags to an existing dataset. If any name already exists, nothing is added |
+| `UpdateTagInDataset` | Changes the details of one existing tag: description, data type, display format, units or custom fields. It cannot rename a tag |
+| `WriteDataToTag` | Writes timestamped values, each with a quality, to one existing tag |
+| `WriteDataToMultipleTags` | Writes timestamped values to several existing tags of one dataset in one call. If the dataset or any tag does not exist, nothing is written |
+
+There is no tool to delete a dataset, a tag or a value, to rename a dataset or a tag, or to
+replace a value already stored at a time.
+
 ## How it works with your Historian
 
-- **Read for everyone, write for administrators.** The Historian shows its six write tools
-  only to a user signed in with the Pulse Administrator role. Anyone else does not see them,
-  and a call by name is refused. The plugin adds no access of its own.
+- **Read for everyone, write for administrators.** With Pulse sign-in on, the Historian shows its
+  six write tools only to a user signed in with the Pulse Administrator role. Anyone else does
+  not see them, and a call by name is refused. The plugin adds no access of its own.
 - **Nothing is changed without a yes, twice.** The two write skills show exactly what will be
   created or written and wait for your agreement. Then the Historian makes Claude Code ask you
   again before each write call, even if you allowed the tool, and that cannot be switched
@@ -100,6 +151,9 @@ Claude also loads a skill by itself when a request matches it.
   within the dataset's late-data age, about a minute after the write, and is marked as late.
 - **No unattended writes.** Because Claude Code must ask a person before every write, a
   scheduled or scripted run cannot create or write anything.
+- **Pulse sign-in off.** A Historian with Pulse sign-in turned off has no sign-in and no roles:
+  anyone who can reach it sees all sixteen tools. Claude Code still asks before each of the six
+  that change data. This plugin is built for a Historian with sign-in on.
 - **The naming tables are a summary.** `tag-naming` covers the ISA letters and levels in
   common use and always puts your site's own convention first. It is not a copy of the
   standards.
@@ -119,8 +173,9 @@ Claude also loads a skill by itself when a request matches it.
 ## Where your data goes
 
 - **The plugin talks only to your own servers.** It connects Claude Code directly to the
-  Historian address you enter, and to your site's Pulse for the sign-in. It contacts no other
-  service, and nothing is sent to Flow Software.
+  Historian address you enter, and to your site's Pulse for the sign-in. It has no default
+  address: you supply the whole of it. It contacts no other service, and nothing is sent to
+  Flow Software.
 - **No telemetry, hooks or scripts.** The plugin is instructions and one MCP
   connection. It stores nothing itself. Claude Code keeps the address and your sign-in.
 - **What Claude reads becomes part of your conversation.** That covers the tag names,
